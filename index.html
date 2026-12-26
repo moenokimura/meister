@@ -76,6 +76,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 #pon{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#0c1114a6;animation:fd .15s both;cursor:pointer}#pon[hidden]{display:none}@keyframes fd{from{opacity:0}}
 #pon div{width:min(74vw,290px);background:url(img/paper.webp) 0 0/100% 100% #fbf7ee;color:#1b2022;border-radius:4px;box-shadow:0 18px 40px #0008;padding:24px 20px 20px;text-align:center;animation:cd .22s both,hit .22s .27s}@keyframes cd{from{transform:translateY(18px) scale(.96)}}
 #pon b{display:block;font-size:19px;line-height:1.45}#pon img{display:block;width:118px;margin:14px auto 12px;rotate:-6deg;animation:st .2s .1s cubic-bezier(.6,0,.9,.4) both}@keyframes st{from{transform:scale(2.7);opacity:0}30%{opacity:1}}#pon p{font-weight:700;font-size:15px}
+#op.boss #say{min-height:5.1em}#op.boss #cho{min-height:50px}
 /* カード */
 .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 20px;scrollbar-width:none}
 .cards article{flex:0 0 88%;scroll-snap-align:center;border-radius:20px;background:var(--win);padding:24px 22px;min-height:290px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
@@ -363,14 +364,14 @@ function opGo(on){sndOn(on);op.className='';wh.hidden=false;wh.className='';void
 function opEnd(quiet){clearInterval(ty);full=null;if(quiet!==0)hush();ot.forEach(clearTimeout);ot=[];op.hidden=true;wh.hidden=true;$('#app').inert=false;$('nav').inert=false;S.op=1;save()}
 const FEAR=['「大丈夫、乗ればわかる」','「わしも 最初は こわかった」','「氷の上のほうが もっと こわいぞ」','「…もう 押すしか ないな」'];
 let ty=0,fear=0,full=null;
-function say(t,done){clearInterval(ty);const p=$('#say'),fin=()=>{clearInterval(ty);p.textContent=t;full=null;done&&done()};full=fin;p.textContent='';$('#cho').innerHTML='';if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();let n=0;ty=setInterval(()=>{p.textContent=t.slice(0,++n);if(n>=t.length)fin()},48)}
+function say(t,done,from=0){clearInterval(ty);const p=$('#say'),fin=()=>{clearInterval(ty);p.textContent=t;full=null;done&&done()};full=fin;p.textContent=t.slice(0,from);$('#cho').innerHTML='';if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();let n=from;ty=setInterval(()=>{p.textContent=t.slice(0,++n);if(n>=t.length)fin()},48)}
 const choose=()=>{$('#cho').innerHTML=`<button data-ch="1">受けて立つ</button>${fear<FEAR.length?`<button data-ch="0">${fear?'まだ':'ちょっと'} こわい</button>`:''}`};
 function opNext(){const c=op.classList;if(c.contains('yes')||c.contains('boss'))return;
  if(!c.contains('open')){c.add('open');song('b');$('#opgo').textContent='挑戦を受ける';$('#opgo').focus({preventScroll:true});return}
  c.add('yes');$('#opgo').disabled=true;nav('home');song('c');later(()=>{wh.className='run2';wh.hidden=false;c.add('out')},2150);later(()=>opEnd(0),3100)}
 // 塾長は、はじめて塾に入ったときに登場
 function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('#say').textContent='';$('#cho').innerHTML='';op.className='boss';op.hidden=false;wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');
- later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose),650)),1050)}
+ later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose,10),650)),1050)}
 function answer(y){if(!y){say(FEAR[fear++],choose);return}say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
 tune('o');sndOn(!!S.sn);if(!S.op)opShow();
 const hash=()=>{const h=location.hash.slice(1);view=T.some(t=>t[0]==h)?h:'home';sub=null;draw(1)};addEventListener('hashchange',hash);hash();
