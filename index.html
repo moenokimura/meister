@@ -47,13 +47,13 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 #op .snd{right:auto;left:12px}
 #op .bos{display:none}#op.boss .bos{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 14px max(18px,env(safe-area-inset-bottom))}#op.boss .ft,#op.boss .let{display:none}
 #op.boss .mid{display:none}
-.jt{position:absolute;left:max(4vw,calc(50vw - 300px));top:max(76px,9vh);width:min(46vw,230px,27vh);animation:jtt .28s 1.05s cubic-bezier(.6,0,.9,.4) both}@keyframes jtt{from{transform:scale(2.4) rotate(-9deg);opacity:0}30%{opacity:1}}
-.fig{height:min(50vh,470px);aspect-ratio:528/785;margin:0 0 -8px;position:relative;overflow:hidden;animation:jp .5s .5s cubic-bezier(.2,1.5,.5,1) both}.fig img{display:block;width:100%}@keyframes jp{from{transform:translateY(110%) scale(.8,1.2)}to{transform:none}}
-.fig img{animation:nod 1.38s 1.6s ease-in-out infinite;transform-origin:50% 100%}@keyframes nod{50%{transform:scale(1.015,.985)}}
-.box{position:relative;width:100%;max-width:440px;min-height:172px;background:#fffdf8;border:4px solid #1b2022;border-radius:14px;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 5px #1b2022;padding:18px 20px 12px;font-weight:700;animation:put2 .25s .85s both;cursor:pointer}
+.jt{position:absolute;left:max(4vw,calc(50vw - 300px));top:max(76px,9vh);width:min(46vw,230px,27vh);animation:jtt .28s .78s cubic-bezier(.6,0,.9,.4) both}@keyframes jtt{from{transform:scale(2.4) rotate(-9deg);opacity:0}30%{opacity:1}}
+.fig{height:min(50vh,470px);aspect-ratio:528/785;margin:0 0 -8px;position:relative;animation:jp .42s .32s cubic-bezier(.2,1.35,.5,1) both}.fig img{display:block;width:100%}@keyframes jp{from{transform:translate3d(0,100vh,0)}to{transform:none}}
+
+.box{position:relative;width:100%;max-width:440px;min-height:172px;background:#fffdf8;border:4px solid #1b2022;border-radius:14px;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 5px #1b2022;padding:18px 20px 12px;font-weight:700;animation:put2 .2s .04s both;cursor:pointer}
 .box p{font-size:clamp(17px,4.900vw,20px);line-height:1.6;white-space:pre-wrap;min-height:4.8em}#cho{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}#cho button{text-align:left;font-weight:700;font-size:17px;padding:0 0 0 22px;position:relative;white-space:nowrap}
 #cho button:first-child::before{content:"";position:absolute;left:3px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:11px solid #1b2022;border-right:0;animation:bl 1s steps(2,jump-none) infinite}@keyframes bl{to{opacity:.15}}
-#op.boss .trk{animation:shk .35s .65s}@keyframes shk{25%{transform:translate(-9px,3px)}50%{transform:translate(8px,-4px)}75%{transform:translate(-5px,2px)}}
+#op.boss{clip-path:none}#op.boss .fig,#op.boss .jt,#op.boss .box{will-change:transform,opacity;backface-visibility:hidden}
 #wh{position:fixed;z-index:21;width:max(78vw,62vh);aspect-ratio:1;top:50%;left:0;margin-top:calc(max(78vw,62vh)/-2);pointer-events:none;transform:translateX(-110%)}#wh img{position:absolute;inset:0;width:100%;height:100%}
 #wh.run{animation:roll 1.15s linear both}#wh.run2{animation:roll2 .95s linear both}#wh.run .rl,#wh.run2 .rl{animation:turn 1.15s linear both}
 @keyframes roll{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}@keyframes roll2{from{transform:translateX(-50%)}to{transform:translateX(calc(100vw - 50%))}}@keyframes turn{to{transform:rotate(400deg)}}
@@ -352,8 +352,8 @@ const src=(x,u)=>{if(x.u==u)return;x.u=u;x.src=u;fetch(u).then(r=>r.ok?r.blob():
 function tune(k){S.tn=k;src(AU.a,'snd/a.mp3');src(AU.b,`snd/b_${k}.mp3`);src(AU.c,k=='o'?'snd/c_taikoI.mp3':`snd/c_${k}.mp3`);document.querySelectorAll('[data-tn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tn==k))}
 let snd=false;const lab=t=>$('#sb').textContent=t;
 const hush=()=>{for(const k in AU)AU[k].pause()};
-function song(k){hush();const x=AU[k];x.muted=!snd;try{x.currentTime=0}catch{}const p=x.play();if(p)p.then(()=>lab(snd?'音 オン':'音 オフ')).catch(e=>{if(snd&&e.name!='AbortError')lab('音を出せませんでした')})}
-function sndOn(on){snd=on;S.sn=on;save();document.querySelectorAll('[data-hs]').forEach(b=>b.textContent=on?'音 オン':'音 オフ');for(const k in AU)AU[k].muted=!on;lab(on?'音 オン':'音 オフ');$('#sb').setAttribute('aria-pressed',on)}
+let cur='';function song(k){hush();cur=k;const x=AU[k];if(!snd)return;x.muted=!snd;try{x.currentTime=0}catch{}const p=x.play();if(p)p.then(()=>lab(snd?'音 オン':'音 オフ')).catch(e=>{if(snd&&e.name!='AbortError')lab('音を出せませんでした')})}
+function sndOn(on){snd=on;S.sn=on;save();document.querySelectorAll('[data-hs]').forEach(b=>b.textContent=on?'音 オン':'音 オフ');for(const k in AU)AU[k].muted=!on;if(!on)hush();else if(cur&&!op.hidden&&!op.classList.contains('gate'))song(cur);lab(on?'音 オン':'音 オフ');$('#sb').setAttribute('aria-pressed',on)}
 $('#box').addEventListener('click',e=>{if(full&&!e.target.closest('button'))full()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
 // ===== 挑戦状オープニング =====
@@ -370,8 +370,8 @@ function opNext(){const c=op.classList;if(c.contains('yes')||c.contains('boss'))
  if(!c.contains('open')){c.add('open');song('b');$('#opgo').textContent='挑戦を受ける';$('#opgo').focus({preventScroll:true});return}
  c.add('yes');$('#opgo').disabled=true;nav('home');song('c');later(()=>{wh.className='run2';wh.hidden=false;c.add('out')},2150);later(()=>opEnd(0),3100)}
 // 塾長は、はじめて塾に入ったときに登場
-function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('#say').textContent='';$('#cho').innerHTML='';op.className='boss';op.hidden=false;wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');
- later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose,10),650)),1050)}
+function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
+ later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose,10),650)),850)};Promise.all([...document.querySelectorAll('#bos img')].map(i=>i.decode?i.decode().catch(()=>0):0)).then(go);setTimeout(go,500)}
 function answer(y){if(!y){say(FEAR[fear++],choose);return}say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
 tune('o');sndOn(!!S.sn);if(!S.op)opShow();
 const hash=()=>{const h=location.hash.slice(1);view=T.some(t=>t[0]==h)?h:'home';sub=null;draw(1)};addEventListener('hashchange',hash);hash();
