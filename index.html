@@ -348,7 +348,7 @@ document.addEventListener('input',e=>{if(e.target.id=='word'){S.word=e.target.va
 // ===== 音（オリジナル曲。snd/a=届く b_=バトル曲 c_=ハンコと締め。o=オーケストラ r=ロック w=和風。楽器音と和太鼓はFluidR3 GM（MITライセンス）、大太鼓の胴鳴りはVCSL（CC0）） =====
 const AU={};for(const k of['a','b','c']){const x=AU[k]=new Audio();x.preload='auto';x.loop=k=='b'}
 const src=(x,u)=>{if(x.u==u)return;x.u=u;x.src=u;fetch(u).then(r=>r.ok?r.blob():0).then(f=>{if(f&&x.paused&&x.u==u)x.src=URL.createObjectURL(new Blob([f],{type:'audio/mpeg'}))}).catch(()=>{})};
-function tune(k){S.tn=k;src(AU.a,'snd/a.mp3');src(AU.b,`snd/b_${k}.mp3`);src(AU.c,k=='o'?'snd/c_taikoF.mp3':`snd/c_${k}.mp3`);document.querySelectorAll('[data-tn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tn==k))}
+function tune(k){S.tn=k;src(AU.a,'snd/a.mp3');src(AU.b,`snd/b_${k}.mp3`);src(AU.c,k=='o'?'snd/c_taikoG.mp3':`snd/c_${k}.mp3`);document.querySelectorAll('[data-tn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tn==k))}
 let snd=false;const lab=t=>$('#sb').textContent=t;
 const hush=()=>{for(const k in AU)AU[k].pause()};
 function song(k){hush();const x=AU[k];x.muted=!snd;try{x.currentTime=0}catch{}const p=x.play();if(p)p.then(()=>lab(snd?'音 オン':'音 オフ')).catch(e=>{if(snd&&e.name!='AbortError')lab('音を出せませんでした')})}
