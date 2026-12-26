@@ -61,11 +61,8 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 @media (prefers-reduced-motion:reduce){#wh{display:none}#op.out{display:none}}
 @media(max-width:600px){.jt{top:max(62px,8vh);left:2vw;width:min(37vw,21vh)}.fig{align-self:flex-end;margin-right:1vw}}
 /* 上の帯と見本切替 */
-.demo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 20px;font-size:13px;color:var(--sub)}
-.demo div{display:flex;background:var(--soft);border-radius:22px;flex:none}.demo button{padding:0 14px;border-radius:22px;font-size:13px;font-weight:700}
-.demo [aria-pressed=true]{background:var(--btn);color:var(--btnt)}
 /* ホーム */
-.ttl{padding:12px 20px 6px}.ttl .tl{display:flex;justify-content:space-between}.ttl button{font-size:14px;font-weight:700;color:var(--red);padding:0}.ttl button+button{color:var(--sub)}.ttl p{font-size:14px;font-weight:700;color:var(--sub);word-break:keep-all}.ttl h1{font-size:clamp(28px,8.8vw,46px);line-height:1.15;margin-top:2px;white-space:nowrap}
+.ttl{padding:16px 20px 6px}.ttl .tl{display:flex;justify-content:space-between}.ttl button{font-size:14px;font-weight:700;color:var(--red);padding:0}.ttl button+button{color:var(--sub)}.ttl p{font-size:14px;font-weight:700;color:var(--sub);word-break:keep-all}.ttl h1{font-size:clamp(28px,8.8vw,46px);line-height:1.15;margin-top:2px;white-space:nowrap}
 .hero{position:relative;background:linear-gradient(90deg,var(--win) 50%,var(--sum) 50%);overflow:hidden}
 .hero svg{display:block;width:100%}
 .hero span{position:absolute;top:12px;font-weight:900;font-size:20px}
@@ -127,7 +124,6 @@ nav button{padding:8px 0 12px;font-size:13px;font-weight:700;color:var(--sub);li
 nav [aria-current]{color:var(--red)}[data-zn]{scroll-margin-bottom:100px}
 </style></head><body>
 <div id="app">
-<div class="demo"><span>試作。中身は要確認</span><div id="mode"><button data-m="w">冬の途中</button><button data-m="s">夏のあと</button></div></div>
 <main id="v"></main></div>
 <div id="op" role="dialog" aria-modal="true" aria-label="マイスターへの挑戦状" hidden>
 <img class="trk" src="img/road.webp" alt="">
@@ -243,6 +239,7 @@ const face=(f,big)=>`<svg ${big?'':'class="face"'} viewBox="${big?'0 0 120 130':
 const KEY='asm-proto-1',init={m:'w',done:{w1:1,w2:1,w3:1,r1:1,r2:1},q:{},r:{r1:sample.r1,r2:sample.r2},word:'',v:{},rp:{},rg:'',z:{},J:null,op:0,tn:'o',bs:1};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 S={...init,...(window.claude?.hot?.data||S||{})};
+S.m=/[?&]natsu/.test(location.search)?'s':'w'; // 夏の回のあとを見るときだけ、アドレスの最後に ?natsu
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 window.claude?.hot?.snapshot?.(()=>S);
 const isDone=id=>S.m=='s'||!!S.done[id],rd=id=>S.r[id]||(S.m=='s'?sample[id]:null),sum=id=>'xu'.includes(id[0]);
@@ -324,7 +321,7 @@ const T=[['home','ホーム','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['study
 function draw(top){stop();
  $('#v').innerHTML=sub?(sub=='quiz'?V.quiz():sub=='region'?V.region():L[sub]?V.lesson(sub):C[sub]?V.role(sub):V.score(sub)):V[view]();
  $('#nav').innerHTML=T.map(([k,n,p])=>`<button data-v="${k}" ${k==view?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>${n}</button>`).join('');
- document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.m));if(top)scrollTo(0,0)}
+ if(top)scrollTo(0,0)}
 const nav=(v,s=null)=>{view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.bs&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
 // はじめて終わった項目に、朱印をポン
 let pend=null,pt=0;const TON=new Audio('snd/ton.mp3');TON.preload='auto';
