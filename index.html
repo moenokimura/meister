@@ -367,7 +367,7 @@ function say(t,done){clearInterval(ty);const p=$('#say'),fin=()=>{clearInterval(
 const choose=()=>{$('#cho').innerHTML=`<button data-ch="1">受けて立つ</button>${fear<FEAR.length?`<button data-ch="0">${fear?'まだ':'ちょっと'} こわい</button>`:''}`};
 function opNext(){const c=op.classList;if(c.contains('yes')||c.contains('boss'))return;
  if(!c.contains('open')){c.add('open');song('b');$('#opgo').textContent='挑戦を受ける';$('#opgo').focus({preventScroll:true});return}
- c.add('yes');$('#opgo').disabled=true;nav('home');song('c');later(()=>{wh.className='run2';wh.hidden=false;c.add('out')},1100);later(()=>opEnd(0),2050)}
+ c.add('yes');$('#opgo').disabled=true;nav('home');song('c');later(()=>{wh.className='run2';wh.hidden=false;c.add('out')},2150);later(()=>opEnd(0),3100)}
 // 塾長は、はじめて塾に入ったときに登場
 function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('#say').textContent='';$('#cho').innerHTML='';op.className='boss';op.hidden=false;wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');
  later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose),650)),1050)}
