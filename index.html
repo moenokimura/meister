@@ -82,6 +82,15 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 #pon b{display:block;font-size:19px;line-height:1.45}#pon img{display:block;width:118px;margin:14px auto 12px;rotate:-6deg;animation:st .2s .1s cubic-bezier(.6,0,.9,.4) both}@keyframes st{from{transform:scale(2.7);opacity:0}30%{opacity:1}}#pon p{font-weight:700;font-size:15px}
 #op.boss #say{min-height:5.1em}#op.boss #cho{min-height:50px}
 /* ホーム */
+/* あなたの町は？ */
+#app:has(.tw){padding-bottom:0}.ob nav{display:none}
+.tw{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Zen Kaku Gothic New',sans-serif;color:#1b2022;background:#bfe4ef;display:flex;flex-direction:column;min-height:100dvh;overflow:hidden;position:relative}
+.tw>svg.sk{position:absolute;inset:0;width:100%;height:100%}.tw header{position:relative;padding:min(3.200vh,26px) 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.tw h1{font-size:min(30px,7.700vw);font-weight:900;line-height:1.3}.tw header p{font-size:min(15px,4vw);white-space:nowrap;font-weight:700;margin-top:2px}.tw header button{flex:none;min-height:44px;padding:0 4px;font-weight:700;font-size:15px}
+.jp{position:relative;flex:1;display:grid;place-items:center;padding:6px 0 32px}.jp>div{position:relative;width:min(90vw,max(250px,(100dvh - 350px)/1.131),420px);aspect-ratio:350/396;container-type:inline-size}
+.jp button{position:absolute;min-height:0;padding:0;border-radius:4.600cqw;background:var(--c);box-shadow:0 1.700cqw 0 var(--e);font-weight:900;font-size:5.200cqw;line-height:1.3;display:grid;place-items:center;transition:transform .12s,box-shadow .12s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.jp [aria-pressed=true]{transform:translateY(1.300cqw);box-shadow:0 .4cqw 0 var(--e),0 0 0 1.100cqw #fff;z-index:2}.jp .hn{position:absolute;width:17cqw;rotate:9deg;z-index:3;pointer-events:none;animation:hnp .32s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 .5cqw .6cqw #0003)}@keyframes hnp{from{transform:scale(2.300);opacity:0}}
+.tw .sh{position:relative;min-height:172px;padding-bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}.tw .sh h2{font-size:min(22px,5.700vw);font-weight:900;line-height:1.35}.tw .sh p{font-size:15px;font-weight:700;color:#4c585c;line-height:1.55;margin:2px 0 14px;text-wrap:balance;word-break:auto-phrase}.tw .sh .hint{margin:0;text-align:center;font-size:16px}.tw .in{animation:tin .25s both}@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.jp .hn,.tw .in{animation:none}}
 #app:has(.hm){padding-bottom:0}
 .hm{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Zen Kaku Gothic New',sans-serif;color:#1b2022;background:linear-gradient(90deg,#bfe4ef 50%,#ffcb4d 50%);min-height:calc(100dvh - 72px - env(safe-area-inset-bottom));display:flex;flex-direction:column;margin-bottom:calc(72px + env(safe-area-inset-bottom))}
 .hm header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 12px 0 20px}.hm h1{flex:0 1 min(70vw,330px);line-height:0}.hm h1 svg{width:100%;display:block;overflow:visible}.hm h1 text{fill:#1b2022}
@@ -291,6 +300,15 @@ function play(){const m=$('#mov'),id=sub,c=L[id].c;if(tm){stop();m.classList.rem
  let t=0;const N=c.length*30;m.classList.add('on');const step=()=>{if(t>=N){stop();S.v[id]=1;save();draw();$('#quiz').scrollIntoView({behavior:'smooth'});return}
  $('#ct').textContent=c[t/30|0][0];$('#cp').textContent=c[t/30|0][1].split('。')[0]+'。';$('#tb').style.width=(t+1)/N*100+'%';t++};step();tm=setInterval(step,100)}
 const spk=()=>`<svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/>${snd?'<path d="M15.500 9a4.500 4.500 0 010 6M18.200 6.500a8 8 0 010 11"/>':'<path d="M16 9.500l5 5M21 9.500l-5 5"/>'}</svg>`;
+// 勤務地：日本地図の形に並べたブロック [左, 上, 幅, 高さ, 色, ふちの色, 朱印の場所]
+const JP={hk:[222,2,126,92,'#fff','#8fc3d3','right:-4cqw;top:-7cqw'],th:[234,106,86,104,'#fff','#8fc3d3','right:-11cqw;top:2cqw'],hs:[142,150,84,84,'#fff','#8fc3d3','left:-13cqw;top:-11cqw'],kt:[234,222,86,86,'#ffe9ad','#dcb451','right:-11cqw;top:3cqw'],tk:[164,246,62,64,'#ffe9ad','#dcb451','left:2cqw;top:15cqw'],kk:[94,246,62,72,'#ffe9ad','#dcb451','left:-4cqw;top:-13cqw'],cg:[10,240,76,60,'#ffe9ad','#dcb451','left:0;top:-13cqw'],sk:[70,330,82,56,'#ffcb4d','#d99e12','right:-14cqw;top:0'],ks:[0,312,60,82,'#ffcb4d','#d99e12','left:1cqw;top:20cqw']};
+const town=()=>{const f=sub=='town';return `<div class="tw"><svg class="sk" viewBox="0 0 390 719" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-400 520Q60 300 800 640V900H-400z" fill="#aedbe9"/><path d="M-400 600Q160 400 800 700V900H-400z" fill="#9dd2e2"/>${[[238,92,4],[352,150,5],[196,150,3],[366,250,4],[330,86,3],[214,206,4],[150,190,3],[372,196,3],[186,108,4]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#fff"/>`).join('')}</svg>
+ <header><div><h1>あなたの町は？</h1><p>勤務地のある地方を選んでください。</p></div>${f?'<button data-v="home">あとで</button>':'<button data-v="juku">もどる</button>'}</header>
+ <div class="jp"><div>${Object.keys(JP).map(g=>{const [x,y,w,h,c,e]=JP[g];return `<button data-tp="${g}" aria-pressed="false" aria-label="${RG[g].n}" style="left:${x/3.5}%;top:${y/3.96}%;width:${w/3.5}%;height:${h/3.96}%;--c:${c};--e:${e}"><span>${RG[g].n.replace('・','・<br>')}</span></button>`}).join('')}</div></div>
+ <div class="sh" id="tws" aria-live="polite"><p class="hint">地図のブロックを押してください。</p></div></div>`};
+function pick(g,q){document.querySelectorAll('[data-tp]').forEach(b=>{const on=b.dataset.tp==g;b.setAttribute('aria-pressed',on);b.querySelector('.hn')?.remove();if(on)b.insertAdjacentHTML('beforeend',`<img class="hn" src="img/hanko.webp" alt="" style="${JP[g][6]}">`)});
+ if(!q&&snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}
+ $('#tws').innerHTML=`<div class="in"><h2>${RG[g].n}から、ようこそ。</h2><p>${RG[g].t}</p><button class="bk big" data-rg="${g}" style="--c:#d93a25;--e:#a32716"><span>${sub=='town'?'この町ではじめる':'この町にする'}</span>${chev('#fff','nx')}</button></div>`}
 const V={
 juku(){const n=good(),b=bad().length;return `<div class="dojo"><h1>マイスター塾</h1><div class="rk"><span><small>いまの段位</small><b class="big">${rank()}</b></span><small style="text-align:right">${n>=16?`${n} / ${Z.length}問 正解`:`次の「${RANK[(n/4|0)+1]}」まで<br>あと${4-n%4}問`}</small></div>
  <div class="stp">${RANK.map((_,i)=>`<i style="--w:${Math.max(0,Math.min(1,(n-i*4)/4))*100}%"></i>`).join('')}</div></div>
@@ -303,7 +321,7 @@ quiz(){const J=S.J,ok=J.l.filter(q=>q[2]===0).length;if(J.i>=J.l.length){const u
  const [i,o,a]=J.l[J.i],q=Z[i],dn=a!=null;return `<button class="back" data-v="juku">やめる</button><section style="padding-top:8px"><div class="qn" aria-label="${J.l.length}問中${J.i+1}問目">${J.l.map((x,k)=>`<i class="${x[2]!=null?(x[2]===0?'o':'x'):k==J.i?'n':''}"></i>`).join('')}</div><small>${GN[q[0]]}</small><h1 style="font-size:27px;margin:4px 0 14px">${q[1]}</h1>
  ${o.map(k=>`<button class="opt ${dn&&k==0?'ok':a===k?'ng':''}" style="padding:16px 14px" data-za="${k}" ${dn?'disabled':''}>${q[2][k]}</button>`).join('')}
  ${dn?`<div class="res ${a===0?'':'ng'}" style="margin-top:18px"><div><h2>${a===0?'正解！':'おしい！'}</h2><p>${q[3]}</p></div></div><button class="go" data-zn>${J.i+1<J.l.length?'次の問題':'結果を見る'}</button>`:''}</section>`},
-region(){return `<button class="back" data-v="juku">もどる</button><section style="padding-top:4px"><h1>勤務地はどこ？</h1><p style="margin-top:8px">その土地の冬と、よくある相談に変わる。あとから変えて、ほかの地域にも挑戦できる。</p><div class="rg">${Object.keys(RG).map(g=>`<button data-rg="${g}" class="${g==S.rg?'on':''}" aria-pressed="${g==S.rg}"><b>${RG[g].n}</b>${RG[g].p!=RG[g].n?`<small>${RG[g].p}</small>`:''}</button>`).join('')}</div></section>`},
+region(){return town()},
 role(id){const c=C[id],Q=[...ASK,RG[c.g].q],x=S.rp[id]||{a:[]},left=2-x.a.length,done=x.p!=null,good=x.p==c.ok,nx=+id.slice(-1)<2&&c.g+(+id.slice(-1)+1);
  return `<button class="back" data-v="juku">もどる</button><div class="who" style="--c:${c.k}">${face(c.f,1)}<p class="bub">${c.o}</p></div>
  <section><small>${RG[c.g].n}のお客さん</small><h2>${c.n}</h2>${x.a.length?`<div class="log" style="margin-top:14px">${x.a.map(i=>`<p class="me">${Q[i]}</p><p class="cu">${c.a[i]}</p>`).join('')}${done?`<p class="me">${['オールシーズンタイヤがいい','冬はスタッドレスに履きかえるのがいい','夏タイヤのままでいい'][x.p]}と思います。</p><p class="cu">${c.w[x.p]}</p>`:''}</div>`:''}</section>
@@ -341,10 +359,10 @@ award(){const w=O.slice(0,7).filter(isDone).length,s=O.slice(7).filter(isDone).l
  <section><h2><label for="word">わたしのすすめ方</label></h2><p style="margin:6px 0 10px">お客さんにひとことで伝えるなら？授与式で、写真といっしょに前の画面に出る。</p><textarea id="word" rows="2" maxlength="50" placeholder="例：雪が年に数回なら、まずこれ">${esc(S.word)}</textarea></section>
  <section><h2>マイスター名鑑</h2><small>見本。載せるのは本人が了承した人だけ</small><div class="ppl">${people.map(([k,n,t],i)=>`<div><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="${i<2?'#ffb917':'#4fb4d0'}"/><circle cx="26" cy="21" r="9" fill="#1b2022"/><path d="M9 45c3-11 9-14 17-14s14 3 17 14a26 26 0 0 1-34 0z" fill="#1b2022"/></svg><b>${n} <small>${k}</small></b><span ${i==3?'id="mine"':''}>${esc(t||S.word||'ここに、あなたのひとこと')}</span></div>`).join('')}</div></section>`}};
 const T=[['home','ホーム','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['study','座学','<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'],['juku','塾','<path d="M2.500 9L12 4.500 21.500 9 12 13.500z"/><path d="M6.500 11v5c3.500 2.500 7.500 2.500 11 0v-5M21.500 9v6"/>'],['ride','試乗','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.500V21M9.600 11L3.500 9.500M14.400 11l6.100-1.500"/>'],['award','授与式','<path d="M12 3c3 1.500 5 2 8 2 0 8-2 13-8 16-6-3-8-8-8-16 3 0 5-.500 8-2z"/>']];
-function draw(top){stop();
- $('#v').innerHTML=sub?(sub=='quiz'?V.quiz():sub=='region'?V.region():L[sub]?V.lesson(sub):C[sub]?V.role(sub):V.score(sub)):V[view]();
+function draw(top){stop();document.body.classList.toggle('ob',sub=='town'||sub=='region');
+ $('#v').innerHTML=sub?(sub=='quiz'?V.quiz():sub=='region'||sub=='town'?V.region():L[sub]?V.lesson(sub):C[sub]?V.role(sub):V.score(sub)):V[view]();
  $('#nav').innerHTML=T.map(([k,n,p])=>`<button data-v="${k}" ${k==view||k=='ride'&&view=='compare'?'aria-current="page"':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></i>${n}</button>`).join('');
- if(top)scrollTo(0,0)}
+ if(top)scrollTo(0,0);if((sub=='region'||sub=='town')&&S.rg)pick(S.rg,1)}
 const nav=(v,s=null)=>{view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.bs&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
 // はじめて終わった項目に、朱印をポン
 let pend=null,pt=0;const TON=new Audio('snd/ton.mp3');TON.preload='auto';
@@ -352,9 +370,9 @@ const fin1=id=>{if(!S.done[id])pend=id;S.done[id]=1};
 function pon(id){const e=$('#pon'),rem=O.length-count();e.innerHTML=`<div><b>${name(id)}</b><img src="img/hanko.webp" alt="朱印"><p>${rem?'タイヤの溝に、色がついた！':'ぜんぶの溝に、色がついた！'}</p></div>`;e.hidden=false;if(snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}clearTimeout(pt);pt=setTimeout(()=>e.hidden=true,2100)}
 $('#pon').addEventListener('click',()=>{clearTimeout(pt);$('#pon').hidden=true});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('opn' in d)opNext();else if(d.tn){tune(d.tn);save()}else if('hs' in d)sndOn(!snd);else if('spin' in d){const t=$('.hm .tr');t.style.transform=`rotate(${(sp1+=360)}deg)`}else if('bs' in d)bossShow();else if(d.ch)answer(d.ch=='1');else if(d.rcv)opGo(d.rcv=='1');else if('sb' in d)sndOn(!snd);else if('skip' in d)opEnd();else if('op' in d)opShow();else if(d.v)nav(d.v);else if(d.m){S.m=d.m;save();sub=null;draw(1)}else if(d.open)nav(R[d.open]?'ride':L[d.open]?'study':'juku',d.open);
+ if('opn' in d)opNext();else if(d.tn){tune(d.tn);save()}else if('hs' in d)sndOn(!snd);else if('spin' in d){const t=$('.hm .tr');t.style.transform=`rotate(${(sp1+=360)}deg)`}else if('bs' in d)bossShow();else if(d.ch)answer(d.ch=='1');else if(d.rcv)opGo(d.rcv=='1');else if('sb' in d)sndOn(!snd);else if('skip' in d){if(!S.op&&!S.rg&&!op.classList.contains('boss'))nav('home','town');opEnd()}else if('op' in d)opShow();else if(d.v)nav(d.v);else if(d.m){S.m=d.m;save();sub=null;draw(1)}else if(d.open)nav(R[d.open]?'ride':L[d.open]?'study':'juku',d.open);
  else if(d.pg){const c=$('#cards');c.scrollBy({left:d.pg*c.clientWidth*.88,behavior:'smooth'})}
- else if(d.rg){S.rg=d.rg;save();nav('juku');$('.here').scrollIntoView({block:'center'})}
+ else if(d.tp)pick(d.tp);else if(d.rg){const f=sub=='town';S.rg=d.rg;save();if(f)nav('home');else{nav('juku');$('.here')?.scrollIntoView({block:'center'})}}
  else if(d.z)start(d.z);
  else if(d.za){const q=S.J.l[S.J.i];q[2]=+d.za;S.z[q[0]]=q[2]===0?1:0;save();draw();$('[data-zn]').scrollIntoView({behavior:'smooth',block:'nearest'})}
  else if('zn' in d){S.J.i++;save();draw(1)}
@@ -392,7 +410,7 @@ function fitw(){const t=$('.wl .tx'),k=$('.wl .hk');k.style.display='none';t.sty
 function opNext(){const c=op.classList;if(c.contains('boss')||c.contains('out')||c.contains('yes')&&!c.contains('wel'))return;const g=$('#opgo');
  if(c.contains('wel')){g.disabled=true;if(snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}wh.className='run2';wh.hidden=false;c.add('out');later(()=>opEnd(0),950);return}
  if(!c.contains('open')){c.add('open');song('b');$('#opgo').textContent='挑戦を受ける';$('#opgo').focus({preventScroll:true});return}
- c.add('yes');g.disabled=true;nav('home');song('c');
+ c.add('yes');g.disabled=true;nav('home',S.rg?null:'town');song('c');
  // ハンコを見せてから、ようこその手紙が届く
  later(()=>{fitw();g.style.visibility='hidden';c.add('wel')},2000);later(()=>{g.textContent='はじめる';g.disabled=false;g.style.visibility='';g.focus({preventScroll:true})},3000)}
 // 塾長は、はじめて塾に入ったときに登場
