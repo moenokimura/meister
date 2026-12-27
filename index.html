@@ -123,7 +123,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .bld .ln,.bld .bk{animation:bdp .38s 2.750s cubic-bezier(.3,1.5,.5,1) both}.bld .bk.big{animation-delay:3.1s}.bld .two .bk{animation-delay:3.5s}.bld .two .bk+.bk{animation-delay:3.850s}@keyframes bdp{from{transform:scale(.5);opacity:0}50%{opacity:1}}}
 /* ホームは写真の上に直接のせる */
 .hm h1 text,.hm svg.of text{fill:#fff}.hm h1 text{stroke:#fff}.hm h1 text:first-child{stroke:none}.hm svg.of path{stroke:#fff}.hm .ib{color:#fff}.hm .ty{padding:16px 0 10px}.hm .ty button{width:min(75vw,346px,36dvh)}@media(max-height:640px){.hm .ty{padding:10px 0 8px}.hm .ty button{width:27dvh}}
-.hm .sh{background:none;border-radius:0;padding-top:0}.hm .ln{background:#141a1cd1;border-radius:99px;padding:7px 14px 7px 18px}.hm .ln b{color:#fff}.hm .ln [fill="#e3e6e3"]{fill:#ffffff47}
+.hm .sh{background:none;border-radius:0;padding-top:0}.hm .ln{width:100%;min-height:0;color:#fff;background:#141a1cd1;border-radius:99px;padding:7px 14px 7px 18px}.hm .ln b{color:#fff}.hm .ln [fill="#e3e6e3"]{fill:#ffffff47}
 @media(prefers-reduced-motion:reduce){.hm .nw,.bk .nx{animation:none}.hm .tr{transition:none}}
 /* カード */
 .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 20px;scrollbar-width:none}
@@ -205,9 +205,10 @@ w3:{t:'雪と氷はちがう',c:[['雪は、溝でつかむ','雪は溝の中で
  q:['多くのオールシーズンタイヤが苦手なのは？',['浅い雪','雨の道','凍った道'],2,88]},
 w4:{t:'どんな人に合う？',c:[['年に数回の雪なら','ふだんは雪がなく、たまに降る地域の人に合いやすい。','snow'],['毎日凍る地域なら','スタッドレスをすすめるのが正直な答え。','road'],['まず聞く3つのこと','どこを走る？雪は年に何回？タイヤの置き場所はある？','tire']],
  q:['お客さんに最初に聞くとよいのは？',['好きなメーカー','ふだん走る道と雪の回数','車の色'],1,92]}};
-const R={};['r','u'].forEach(k=>[1,2,3].forEach(i=>R[k+i]={t:'試乗の記録',s:k=='r'?'w':'s'})); // 試乗を1つ記録するごとに、溝が1本うまる（1回につき3本）
+
 const S4=['夏の道での実力','雨の日の実力','減り方と替えどき','お客さんへの伝え方'];S4.forEach((t,i)=>L['x'+(i+1)]={t,s:'s'});
-const O=['w1','w2','w3','r1','r2','r3','w4','x1','x2','u1','u2','u3','x3','x4'];
+// 1回につき4項目。4つ終わると、その試乗会はクリア
+const TK=[['ride','試乗会'],['at','座学を受けた'],['fk','座学の復習'],['qr','クイズ・ロープレ']],CH={w:['w1','w2','w3','w4'],s:['x1','x2','x3','x4']},SN={w:'冬試乗会',s:'夏試乗会'},TA=['w','s'].flatMap(q=>TK.map(([k])=>[q,k]));
 // 評価の5項目（YWPと同じ）と、体で確かめること
 const IT=[['グリップ・発進','踏みだしで、空回りしない？'],['ブレーキ','思ったところで止まれる？'],['ハンドリング','切ったぶんだけ、曲がる？'],['乗り心地','ゴツゴツ、ふわふわしない？'],['静かさ','会話のじゃまにならない？']];
 // 試乗の組み合わせ。コース・車・タイヤの名前は仮（決まったらここを差し替える。数は増やしても減らしてもいい）
@@ -286,29 +287,35 @@ const C={};for(const g in RG)RG[g].c.forEach(([n,o,a,ok,e],i)=>C[g+i]={g,n,o,a,o
 const ids=()=>[0,1,2].map(i=>S.rg+i);
 const face=(f,big)=>`<svg ${big?'':'class="face"'} viewBox="${big?'0 0 120 130':'22 8 76 76'}" aria-hidden="true"><rect x="0" y="0" width="120" height="130" fill="${big?'none':'#dfe5e7'}"/><path d="M12 130c2-34 20-46 48-46s46 12 48 46z" fill="${f[2]}"/><path d="M48 70h24v20c-6 9-18 9-24 0z" fill="${f[1]}"/><circle cx="60" cy="50" r="27" fill="${f[1]}"/><path d="M31 52c-3-26 11-39 30-39s32 14 28 39c-5-5-8-12-9-18-14 3-30 2-40-1-1 7-4 14-9 19z" fill="${f[0]}"/><circle cx="50" cy="53" r="2.8" fill="#1b2022"/><circle cx="70" cy="53" r="2.8" fill="#1b2022"/><path d="M52 63q8 6 16 0" fill="none" stroke="#1b2022" stroke-width="2.600" stroke-linecap="round"/></svg>`;
 // ===== 記録 =====
-const KEY='asm-proto-1',init={m:'w',done:{w1:1,w2:1,w3:1,w4:0},q:{},k:null,word:'',v:{},rp:{},rg:'',z:{},J:null,op:0,tn:'o',bs:1};
+const KEY='asm-proto-1',init={m:'w',done:{},at:{},qz:{},rl:{},it:[],q:{},k:null,word:'',v:{},rp:{},rg:'',z:{},J:null,op:0,tn:'o',bs:1};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 S={...init,...(window.claude?.hot?.data||S||{})};
-if(!S.k){S.k={};'ru'.split('').forEach(k=>[1,2,3].forEach(i=>delete S.done[k+i]))} // 記録の形が変わる前の点数は使わない
-S.m=/[?&]natsu/.test(location.search)?'s':'w'; // 夏の回のあとを見るときだけ、アドレスの最後に ?natsu
+if(!S.k)S.k={}; // 記録の形が変わる前の点数は使わない
+for(const k in S.done)if(!S.q[k]&&S.q[k]!==0)delete S.done[k]; // 見本で入れていた「できた」を外す
+S.m=/[?&]natsu/.test(location.search)?'s':'w'; // 夏試乗会のあとを見るときだけ、アドレスの最後に ?natsu
+const SU=S.m=='s'||new Date()>=new Date(2027,2,1); // 夏の項目は3月から（日付は仮）
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 window.claude?.hot?.snapshot?.(()=>S);
-const isDone=id=>S.m=='s'||!!S.done[id],rec=()=>({...(S.m=='s'?sample:{}),...S.k}),sum=id=>'xu'.includes(id[0]);
+const isDone=id=>S.m=='s'||!!S.done[id],rec=()=>({...(S.m=='s'?sample:{}),...S.k}),sum=id=>id[0]=='x';
 const av=l=>{const f=l.filter(x=>x);return f.length?f.reduce((x,y)=>x+y)/f.length:0},rx=k=>{const x=rec()[k];return x?{...x,s:[...x.s]}:{s:[0,0,0,0,0],m:''}};
-const count=()=>O.filter(isDone).length,name=id=>(L[id]||R[id]).t,kind=id=>L[id]?'座学':'試乗';
+const name=id=>L[id].t;
+const tk=(q,k)=>S.m=='s'||!!(k=='ride'?Object.keys(S.k).some(x=>x[0]==q&&S.k[x].ok):k=='at'?S.at[q]:k=='fk'?CH[q].every(isDone):S.qz[q]&&S.rl[q]);
+const nT=q=>TK.filter(([k])=>tk(q,k)).length,count=()=>nT('w')+nT('s'),cs=()=>nT('w')==4?'s':'w',nF=q=>CH[q].filter(isDone).length;
+const fresh=()=>S.m=='s'?[]:TA.filter(([q,k])=>tk(q,k)&&!S.it.includes(q+k)); // まだ朱印を見せていない項目
+const roleTo=()=>S.rg?`data-open="${ids().find(i=>S.rp[i]?.p!=C[i].ok)||ids()[0]}"`:'data-open="region"';
 let view='home',sub=null;
 const svg=k=>`<svg viewBox="0 0 120 90" aria-hidden="true">${art[k]}</svg>`;
-// ===== タイヤ：溝が学んだ分だけ埋まる =====
+// ===== タイヤ：溝が1項目につき2本埋まる =====
 const chev=(c,k='')=>`<svg viewBox="0 0 40 34" aria-hidden="true" class="${k}"><path d="M2 2h22l13 15-13 15H2l13-15z" fill="${c}"/></svg>`;
 // 真ん中の表示。0=段位 1=回ごとの残り 2=文字なし（朱印）
 let HUB=0,sp1=0;
-function tire(nw){sp1=0;const s1=isDone(O[6])&&O.slice(0,7).every(isDone),left=O.filter(i=>!!sum(i)==s1&&!isDone(i)).length,all=count()==O.length;let b='';
- O.forEach((id,i)=>{const k=i%7,a=sum(id)?14+k*25.3:-(14+k*25.3),on=isDone(id),c=on?(sum(id)?'#ffb917':'#4fb4d0'):'#3b4448';
-  b+=`<g transform="rotate(${a} 200 200)"><g class="gv${on?'':' of'}${id==nw?' nw':''}" style="--i:${sum(id)?13-k:k};--w:${sum(id)?'#ffb917':'#4fb4d0'}"><path d="M172 20L200 34l28-14v26l-28 14-28-14z" fill="${c}"/><path d="M178 66l22 10 22-10v13l-22 10-22-10z" fill="${c}" opacity="${on?.75:1}"/></g></g>`});
+function tire(){sp1=0;const q0=cs(),all=count()==8,nw=fresh();let b='';
+ TA.forEach(([q,k],n)=>[0,1].forEach(j=>{const s=q=='s',g=n%4*2+j,a=(s?1:-1)*(11.25+g*22.5),on=tk(q,k),w=s?'#ffb917':'#4fb4d0',c=on?w:'#3b4448';
+  b+=`<g transform="rotate(${a} 200 200) translate(16 0) scale(.92 1)"><g class="gv${on?'':' of'}${nw.some(x=>x[0]==q&&x[1]==k)?' nw':''}" style="--i:${((s?15-g:g)*13/15).toFixed(2)};--w:${w}"><path d="M172 20L200 34l28-14v26l-28 14-28-14z" fill="${c}"/><path d="M178 66l22 10 22-10v13l-22 10-22-10z" fill="${c}" opacity="${on?.75:1}"/></g></g>`}));
  const tx=(a,c,z)=>`<g text-anchor="middle" fill="#1b2022"><text x="200" y="${z>50?168:172}" font-size="19" font-weight="700">${a}</text><text x="200" y="${z>50?238:228}" font-size="${z}" font-weight="800" font-family="Shippori Mincho B1,Yu Mincho,Hiragino Mincho ProN,serif">${c}</text></g>`;
- const h=all?tx('ぜんぶ達成','授与式へ',36):HUB==0?tx('いまの段位',rank(),58):HUB==1?tx(s1?'夏の回':'冬の回',`あと${left}つ`,46):'<image href="img/hanko.webp" x="133" y="133" width="134" height="134" transform="rotate(-7 200 200)"/>';
- return `<svg viewBox="0 0 400 400" role="img" aria-label="${O.length}本の溝のうち${count()}本に色がついたタイヤ"><circle cx="200" cy="200" r="197" fill="#1b2022"/><circle cx="200" cy="200" r="188" fill="#262d30"/><g class="tr">${b}</g><circle cx="200" cy="200" r="102" fill="#14181a"/><circle cx="200" cy="200" r="94" fill="#fff"/><g class="hb">${h}</g></svg>`}
-const item=id=>`<button class="next" data-open="${id}"><i class="${isDone(id)?(sum(id)?'s':'w'):''}"></i><span><b>${name(id)}</b><small>${kind(id)}</small></span><em>${isDone(id)?`<img class="in" src="img/hanko.webp" alt="できた" style="rotate:${O.indexOf(id)*37%17-8}deg">`:sum(id)&&S.m=='w'?'夏の回で':'ひらく'}</em></button>`;
+ const h=all?tx('ぜんぶ達成','授与式へ',36):HUB==0?tx('いまの段位',rank(),58):HUB==1?tx(SN[q0],`あと${4-nT(q0)}つ`,46):'<image href="img/hanko.webp" x="133" y="133" width="134" height="134" transform="rotate(-7 200 200)"/>';
+ return `<svg viewBox="0 0 400 400" role="img" aria-label="8項目のうち${count()}項目に色がついたタイヤ"><circle cx="200" cy="200" r="197" fill="#1b2022"/><circle cx="200" cy="200" r="188" fill="#262d30"/><g class="tr">${b}</g><circle cx="200" cy="200" r="102" fill="#14181a"/><circle cx="200" cy="200" r="94" fill="#fff"/><g class="hb">${h}</g></svg>`}
+const item=id=>`<button class="next" data-open="${id}"><i class="${isDone(id)?(sum(id)?'s':'w'):''}"></i><span><b>${name(id)}</b><small>動画と1問</small></span><em>${isDone(id)?`<img class="in" src="img/hanko.webp" alt="できた" style="rotate:${id.charCodeAt(1)*37%17-8}deg">`:sum(id)&&!SU?'夏試乗会で':'ひらく'}</em></button>`;
 const cust=id=>{const x=S.rp[id];return `<button class="next" data-open="${id}">${face(C[id].f)}<span><b>${C[id].n}</b><small>${RG[C[id].g].n}のお客さん</small></span><em>${x?.p!=null?(x.p==C[id].ok?'ぴったり':'もう一度'):'話す'}</em></button>`};
 const roles=(all)=>S.rg?`<div class="here"><span><small>わたしの勤務地</small><b>${S.pf?pn(S.pf):RG[S.rg].n}</b></span><button data-open="region">変える</button></div>${all?`<p style="margin-top:10px"><b>${S.pf?pn(S.pf):RG[S.rg].n}の冬</b>　${S.pf?PW[S.pf][1]:RG[S.rg].t}</p>`:''}${(all?ids():[ids().find(i=>S.rp[i]?.p!=C[i].ok)||ids()[0]]).map(cust).join('')}`:`<p style="margin:6px 0 14px">勤務地を選ぶと、その土地のお客さんが来る。</p><button class="go" data-open="region">勤務地を選ぶ</button>`;
 const good=()=>Object.values(S.z).filter(x=>x==1).length,bad=()=>Z.map((_,i)=>i).filter(i=>S.z[i]==0),rank=()=>RANK[Math.min(4,good()/4|0)];
@@ -408,7 +415,7 @@ function pick(q,quiet){const g=q=='北海道'?'hk':tg,m=$('.jp>div'),b=blocks(tg
  if(!quiet&&snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}
  $('#tws').innerHTML=`<div class="in"><h2>${pn(q)}から、ようこそ。</h2><p>${PW[q][1]}</p><button class="bk big" data-rg="${g}" data-pq="${q}" style="--c:#d93a25;--e:#a32716"><span>${sub=='town'?'この町ではじめる':'この町にする'}</span>${chev('#fff','nx')}</button></div>`}
 // 選んでいるコース・車・タイヤ、見ている回、見くらべ方
-let se=S.m,pk=[null,null,null],cm=2;
+let se=SU?'s':'w',pk=[null,null,null],cm=2;
 const nm=(k,i)=>{const a=k.split('|');return i==0?CO[a[1]]:i==1?CA[a[2]]:TY[a[0]][a[3]]};
 const hue=(k,i)=>{const a=k.split('|');return i==2?(+a[3]?'#1b2022':a[0]=='w'?'#4fb4d0':'#ffb917'):i==1?['#1b2022','#d93a25','#4fb4d0'][a[2]]:['#4fb4d0','#ffb917','#d93a25','#1b2022'][a[1]]};
 // 同じ条件で1つだけちがう記録を、項目ごとに1本の線で見くらべる
@@ -434,25 +441,25 @@ role(id){const c=C[id],Q=[...ASK,RG[c.g].q],x=S.rp[id]||{a:[]},left=2-x.a.length
  ${done?`<section><div class="res ${good?'':'ng'}"><h2>${good?'ぴったりの提案！':'もう少し聞いてみよう'}</h2><p>${good?c.e:'お客さんの答えに、ヒントがあったかも。質問を変えて、もう一度話してみよう。'}</p></div>${good?(nx?`<button class="go" data-open="${nx}">次のお客さん</button>`:`<button class="go" data-v="award">わたしのすすめ方を書く</button>`):`<button class="go" data-again>もう一度話す</button>`}</section>`:
  left?`<section><h3>質問する<small>（あと${left}つ聞ける）</small></h3>${Q.map((t,i)=>x.a.includes(i)?'':`<button class="opt" data-ask="${i}">${t}</button>`).join('')}</section>`:
  `<section><h3>何をすすめる？</h3>${REC.map((t,i)=>`<button class="opt" data-rec="${i}">${t}</button>`).join('')}</section>`}`},
-home(){const nx=O.find(i=>!isDone(i)),w=O.slice(0,7).every(isDone),L7=O.slice(w?7:0,w?14:7),big=(at,c,e,a,b)=>`<button class="bk big" ${at} style="--c:${c};--e:${e}"><span><small>${a}</small>${b}</span>${chev('#fff','nx')}</button>`;
+home(){const q=SU?cs():'w',w=q=='s',nx=TK.find(([k])=>!tk(q,k))?.[0],big=(at,c,e,a,b)=>`<button class="bk big" ${at} style="--c:${c};--e:${e}"><span><small>${a}</small>${b}</span>${chev('#fff','nx')}</button>`;
  return `<div class="hm"><header><h1><svg viewBox="0 0 262 90" role="img" aria-label="マイスターへの挑戦状"><g><text x="1" y="21" font-size="21" textLength="148">マイスターへの</text><text x="-1" y="83" font-size="63" stroke="#1b2022" stroke-width=".5">挑戦状</text></g><g transform="rotate(8 223 57)"><rect x="197.500" y="31.500" width="51" height="51" rx="4" fill="#fffdf6"/><image href="img/hanko.webp" x="196" y="30" width="54" height="54"/></g></svg></h1><div class="ib"><button data-op aria-label="挑戦状をもう一度読む"><svg viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13.500" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg></button><button data-hs aria-label="${snd?'音を消す':'音を出す'}">${spk()}</button></div></header>
  <svg class="of" viewBox="0 0 350 18" role="img" aria-label="オールシーズンタイヤ・マイスター育成体感試乗会"><path d="M0 9.500h11M339 9.500h11" stroke="#1b2022" stroke-width="2" stroke-linecap="round"/><text x="19" y="14" font-size="13.700" font-weight="700" textLength="312" fill="#1b2022">オールシーズンタイヤ・マイスター育成体感試乗会</text></svg>
- <div class="ty"><button data-spin aria-label="タイヤを回す">${tire(pend)}</button></div>
- <div class="sh"><div class="ln"><b>${w?'夏の回':'冬の回'}</b><span>${L7.map(i=>chev(isDone(i)?(w?'#ffb917':'#4fb4d0'):'#e3e6e3')).join('')}</span></div>
- ${!nx?big('data-v="award"','#d93a25','#a32716','ぜんぶ達成！','授与式へ'):sum(nx)&&S.m=='w'?big('data-v="ride"','#d93a25','#a32716','冬の回、おつかれさま！','冬の記録を見返す'):R[nx]?big('data-v="ride"','#d93a25','#a32716','車を降りたら','試乗を記録する'):big(`data-open="${nx}"`,'#d93a25','#a32716','次に学ぶのは',name(nx))}
- <div class="two"><button class="bk" data-z="all" style="--c:#ffcb4d;--e:#d99e12;--t:#1b2022">塾で5問</button><button class="bk" ${S.rg?`data-open="${ids().find(i=>S.rp[i]?.p!=C[i].ok)||ids()[0]}"`:'data-open="region"'} style="--c:#1b2022;--e:#000">接客の練習</button></div></div></div>`},
-study(){return `<section><h1>座学ノート</h1><p style="margin-top:8px">短い動画を見て、1問。あとから何度でも見返せる。</p></section>
- <section><h2>冬の回</h2>${['w1','w2','w3','w4'].map(item).join('')}</section><section><h2>夏の回</h2>${['x1','x2','x3','x4'].map(item).join('')}</section>`},
-lesson(id){const l=L[id];if(!l.c)return `<button class="back" data-v="study">もどる</button><section><h1>${l.t}</h1><p style="margin-top:12px">夏の回の章。前回の座学の資料が届いたら、カードとクイズを入れる。</p></section>`;
+ <div class="ty"><button data-spin aria-label="タイヤを回す">${tire()}</button></div>
+ <div class="sh"><button class="ln" data-v="award" aria-label="${SN[q]} 4項目のうち${nT(q)}項目クリア"><b>${SN[q]}</b><span>${TK.map(([k])=>chev(tk(q,k)?(w?'#ffb917':'#4fb4d0'):'#e3e6e3')).join('')}</span></button>
+ ${(R=>count()==8?R('data-v="award"','ぜんぶ達成！','授与式へ'):!nx?R('data-v="ride"','冬試乗会、クリア！','冬の記録を見返す'):nx=='ride'?R('data-v="ride"','車を降りたら','試乗を記録する'):nx=='at'?R('data-v="study"','会場で、座学が終わったら','座学を受けた'):nx=='fk'?R(`data-open="${CH[q].find(i=>!isDone(i))}"`,`座学の復習 ${nF(q)} / 4`,name(CH[q].find(i=>!isDone(i)))):!S.qz[q]?R('data-z="all"','仕上げのクイズ','塾で5問に挑戦'):R(roleTo(),'仕上げのロープレ','接客の練習をする'))((at,a,b)=>big(at,'#d93a25','#a32716',a,b))}
+ <div class="two"><button class="bk" data-z="all" style="--c:#ffcb4d;--e:#d99e12;--t:#1b2022">塾で5問</button><button class="bk" ${roleTo()} style="--c:#1b2022;--e:#000">接客の練習</button></div></div></div>`},
+study(){return `<section><h1>座学ノート</h1><p style="margin-top:8px">会場で受けた座学を、短い動画と1問で見直す。</p></section>${['w','s'].map(q=>{const d=tk(q,'at'),lk=q=='s'&&!SU;return `<section><h2>${SN[q]}</h2><button class="next" data-at="${q}" aria-pressed="${d}" ${lk?'disabled':''}><i class="${d?q:''}"></i><span><b>座学を受けた</b><small>会場で受けたら、ここを押す</small></span><em>${d?'<img class="in" src="img/hanko.webp" alt="受けた" style="rotate:-6deg">':lk?'夏試乗会で':'受けた'}</em></button>
+ <h3 style="margin-top:22px">座学の復習 <small>${nF(q)} / 4</small></h3>${CH[q].map(item).join('')}</section>`}).join('')}`},
+lesson(id){const l=L[id];if(!l.c)return `<button class="back" data-v="study">もどる</button><section><h1>${l.t}</h1><p style="margin-top:12px">夏試乗会の章。前回の座学の資料が届いたら、カードとクイズを入れる。</p></section>`;
  const a=S.q[id],[q,o,k,p]=l.q;return `<button class="back" data-v="study">もどる</button><section style="padding-top:4px;padding-bottom:16px"><h1>${l.t}</h1></section>
  ${movie(id)}<section id="quiz"><small>動画のあとの1問</small><h2>${q}</h2>${o.map((t,i)=>`<button class="opt ${a!=null&&i==k?'ok':a===i?'ng':''}" data-q="${i}" ${a!=null?'disabled':''}>${t}</button>`).join('')}
- ${a!=null?`<p style="margin:14px 0"><b>${a===k?'正解！':'おしい。夏の回の前に、もう一度出るよ。'}</b><br><small>会場の正解率 ${p}%（見本）</small></p><button class="go" data-v="${id=='w3'?'ride':'study'}">${id=='w3'?'乗って確かめる':'座学ノートへ'}</button>`:''}</section>
+ ${a!=null?`<p style="margin:14px 0"><b>${a===k?'正解！':'おしい。要点カードで見直しておこう。'}</b><br><small>会場の正解率 ${p}%（見本）</small></p><button class="go" data-v="${id=='w3'?'ride':'study'}">${id=='w3'?'乗って確かめる':'座学ノートへ'}</button>`:''}</section>
  <section style="padding-bottom:14px"><h2>要点カード</h2><small>あとで見返す用</small></section> <div class="cards" id="cards" tabindex="0" aria-label="要点カード">${l.c.map(([h,t,g])=>`<article><div><h2>${h}</h2><p style="margin-top:10px">${t}</p></div>${svg(g)}</article>`).join('')}</div>
  <div class="pg"><button data-pg="-1">前へ</button><button data-pg="1">次へ</button></div>`},
 ride(){const D=rec(),K=Object.keys(D).filter(k=>k[0]==se&&D[k].ok),key=[se,...pk].join('|'),all=pk.every(x=>x!=null),old=all&&D[key]?.ok,G=[['コース',CO],['車',CA],['タイヤ',TY[se]]],oth=[0,1,2].filter(i=>i!=cm);
  const by={};K.forEach(k=>{const g=oth.map(i=>nm(k,i)).join('・');(by[g]=by[g]||[]).push(k)});const gs=Object.entries(by).filter(([,l])=>l.length>1);
  return `<div class="rp"><header><h1>試乗の記録</h1><p>乗ったものを選んで、評価をつけよう。</p></header>
- <div class="sh"><div class="sg">${[['w','冬の回'],['s','夏の回']].map(([k,n])=>`<button data-se="${k}" aria-pressed="${se==k}">${n}</button>`).join('')}</div>
+ <div class="sh"><div class="sg">${[['w','冬試乗会'],['s','夏試乗会']].map(([k,n])=>`<button data-se="${k}" aria-pressed="${se==k}">${n}</button>`).join('')}</div>
  ${G.map(([h,l],i)=>`<h2>${h}</h2><div class="pks" style="--n:${Math.min(l.length,3)}">${l.map((n,x)=>`<button data-pk="${i},${x}" aria-pressed="${pk[i]===x}">${n}</button>`).join('')}</div>`).join('')}
  <button class="bk big" id="goRate" data-rk="${all?key:''}" ${all?'':'disabled'} style="--c:${all?'#d93a25':'#dfe3e0'};--e:${all?'#a32716':'#c5cbc7'};--t:${all?'#fff':'#5c676b'};margin-top:26px"><span>${!all?'3つとも選んでね':old?'記録を見直す':'評価をつける'}</span>${all?chev('#fff','nx'):''}</button>
  <p class="nm">名前は仮。決まったら入れ替えます。</p>
@@ -460,14 +467,14 @@ ride(){const D=rec(),K=Object.keys(D).filter(k=>k[0]==se&&D[k].ok),key=[se,...pk
  ${K.length?`<h2 class="hr">乗り比べ</h2><div class="sg three">${[[2,'タイヤ'],[1,'車'],[0,'コース']].map(([i,n])=>`<button data-cm="${i}" aria-pressed="${cm==i}">${n}</button>`).join('')}</div>${gs.length?gs.map(([g,l])=>`<h3>${g}</h3>${cmp(l,cm,D)}`).join(''):`<p class="em">${['同じ車とタイヤで、ちがうコースに乗ると','同じコースとタイヤで、ちがう車に乗ると','同じコースと車で、ちがうタイヤに乗ると'][cm]}、ここに差が出ます。</p>`}`:''}</div></div>`},
 compare(){return V.ride()},
 score(k){const d=rx(k),n=d.s.filter(x=>x).length,w=k[0]=='w',y=+k.split('|')[3],col=y?['#1b2022','#000','#fff']:w?['#4fb4d0','#2f8fab','#1b2022']:['#ffb917','#d18f00','#1b2022'];
- return `<div class="rp"><header><button class="bkk" data-v="ride">もどる</button><h1>${nm(k,2)}</h1><p>${w?'冬の回':'夏の回'}・${nm(k,0)}・${nm(k,1)}</p></header>
+ return `<div class="rp"><header><button class="bkk" data-v="ride">もどる</button><h1>${nm(k,2)}</h1><p>${w?SN.w:SN.s}・${nm(k,0)}・${nm(k,1)}</p></header>
  <div class="sh"><div class="its" style="--c:${col[0]};--e:${col[1]};--t:${col[2]}"><div class="sca"><h2>評価</h2><small>1 悪い〜5 良い</small></div>${IT.map(([a,b],i)=>`<div class="it"><b>${a}</b><small>${b}</small><div>${[1,2,3,4,5].map(x=>`<button data-s="${i},${x}" aria-pressed="${d.s[i]==x}" aria-label="${a} ${x}点">${x}</button>`).join('')}</div></div>`).join('')}</div>
  <h2><label for="memo">お客様に、ひとことで伝えるなら？</label></h2><textarea id="memo" rows="3" maxlength="80" placeholder="例：思ったよりちゃんと止まる">${esc(d.m)}</textarea>
  <button class="bk big" id="ok" style="--c:${n?'#d93a25':'#dfe3e0'};--e:${n?'#a32716':'#c5cbc7'};--t:${n?'#fff':'#5c676b'};margin-top:16px" ${n?'':'disabled'}><span>${n?'記録する':'点をつけてね'}</span>${n?chev('#fff','nx'):''}</button></div></div>`},
-award(){const w=O.slice(0,7).filter(isDone).length,s=O.slice(7).filter(isDone).length,all=w+s==14,li=(d,t,e)=>`<li class="${d?'d':''}"><i></i>${t}<small>${e}</small></li>`;
+award(){const all=count()==8,li=(d,t,e)=>`<li class="${d?'d':''}"><i></i>${t}<small>${e}</small></li>`;
  return `<div class="stage"><svg viewBox="0 0 220 230" role="img" aria-label="マイスターの盾のイメージ"><path d="M30 214h160l-14-26H44z" fill="#5b3a24"/><path d="M30 214h160v10H30z" fill="#3e2616"/><path d="M110 6c28 14 54 18 82 18 0 82-18 136-82 170C46 160 28 106 28 24c28 0 54-4 82-18z" fill="#7a5032"/><path d="M110 20c24 11 45 15 69 16-2 70-18 114-69 143-51-29-67-73-69-143 24-1 45-5 69-16z" fill="#e6ebec"/><path d="M110 20c24 11 45 15 69 16-2 70-18 114-69 143z" fill="#c9d1d4"/><circle cx="110" cy="84" r="33" fill="none" stroke="#1b2022" stroke-width="14"/><path d="M110 51a33 33 0 0 0 0 66" fill="none" stroke="#4fb4d0" stroke-width="7"/><path d="M110 51a33 33 0 0 1 0 66" fill="none" stroke="#ffb917" stroke-width="7"/><text x="110" y="142" text-anchor="middle" font-size="13" font-weight="900" fill="#1b2022">MEISTER</text></svg>
- <h1>${all?'授与式で会おう':'この盾まで、あと'+(14-w-s)+'個'}</h1><small>盾はイメージ。本物の写真に差し替える</small></div>
- <section><h2>授与式までの道のり</h2><ul class="path">${li(w==7,'冬の回',w+' / 7')}${li(all,'夏の回の前の復習','10問')}${li(s==7,'夏の回',s+' / 7')}${li(!!S.word||all,'わたしのすすめ方',S.word||all?'書いた':'まだ')}${li(false,'授与式','賞状・盾・記念品')}</ul></section>
+ <h1>${all?'授与式で会おう':'この盾まで、あと'+(8-count())+'項目'}</h1><small>盾はイメージ。本物の写真に差し替える</small></div>
+ ${['w','s'].map(q=>`<section><h2>${SN[q]} <small>${nT(q)==4?'クリア！':nT(q)+' / 4'}</small></h2><ul class="path">${TK.map(([k,n])=>li(tk(q,k),n,tk(q,k)?'':k=='fk'?nF(q)+' / 4':k=='qr'?(S.qz[q]?'あとはロープレ':S.rl[q]?'あとはクイズ':''):'')).join('')}</ul></section>`).join('')}<section><h2>さいごに</h2><ul class="path">${li(!!S.word||all,'わたしのすすめ方',S.word||all?'書いた':'まだ')}${li(false,'授与式','賞状・盾・記念品')}</ul></section>
  <section><h2><label for="word">わたしのすすめ方</label></h2><p style="margin:6px 0 10px">お客さんにひとことで伝えるなら？授与式で、写真といっしょに前の画面に出る。</p><textarea id="word" rows="2" maxlength="50" placeholder="例：雪が年に数回なら、まずこれ">${esc(S.word)}</textarea></section>
  <section><h2>マイスター名鑑</h2><small>見本。載せるのは本人が了承した人だけ</small><div class="ppl">${people.map(([k,n,t],i)=>`<div><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="${i<2?'#ffb917':'#4fb4d0'}"/><circle cx="26" cy="21" r="9" fill="#1b2022"/><path d="M9 45c3-11 9-14 17-14s14 3 17 14a26 26 0 0 1-34 0z" fill="#1b2022"/></svg><b>${n} <small>${k}</small></b><span ${i==3?'id="mine"':''}>${esc(t||S.word||'ここに、あなたのひとこと')}</span></div>`).join('')}</div></section>`}};
 const T=[['home','ホーム','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['study','座学','<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>'],['juku','塾','<path d="M2.500 9L12 4.500 21.500 9 12 13.500z"/><path d="M6.500 11v5c3.500 2.500 7.500 2.500 11 0v-5M21.500 9v6"/>'],['ride','試乗','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.500V21M9.600 11L3.500 9.500M14.400 11l6.100-1.500"/>'],['award','授与式','<path d="M12 3c3 1.500 5 2 8 2 0 8-2 13-8 16-6-3-8-8-8-16 3 0 5-.500 8-2z"/>']];
@@ -478,23 +485,27 @@ function draw(top){stop();document.body.classList.toggle('ob',sub=='town'||sub==
 const nav=(v,s=null)=>{view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.bs&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
 // はじめて終わった項目に、朱印をポン
 let pend=null,pt=0;const TON=new Audio('snd/ton.mp3');TON.preload='auto';
+// クイズとロープレは、いま進んでいる試乗会の分として数える
+const part=k=>{const q=cs();if((q=='w'||SU)&&!S[k][q]){S[k][q]=1;pend=k}};
 const fin1=id=>{if(!S.done[id])pend=id;S.done[id]=1};
-function pon(id){const e=$('#pon'),rem=O.length-count();e.innerHTML=`<div><b>${name(id)}</b><img src="img/hanko.webp" alt="朱印"><p>${rem?'タイヤの溝に、色がついた！':'ぜんぶの溝に、色がついた！'}</p></div>`;e.hidden=false;if(snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}clearTimeout(pt);pt=setTimeout(()=>e.hidden=true,2100)}
+function pon(id){const e=$('#pon'),f=fresh(),q=f[0]?.[0]||(L[id]?(sum(id)?'s':'w'):cs()),t=f.map(x=>TK.find(k=>k[0]==x[1])[1]).join('・'),qr=!f.length&&!L[id];S.it.push(...f.map(x=>x[0]+x[1]));save();
+ e.innerHTML=`<div><b>${f.length?t:qr?'クイズ・ロープレ':name(id)}</b><img src="img/hanko.webp" alt="朱印"><p>${count()==8?'ぜんぶの溝に、色がついた！':f.length?nT(q)==4?SN[q]+'、クリア！':'タイヤの溝に、色がついた！':qr?S.qz[q]?'あとは、接客の練習をひとり。':'あとは、塾で5問。':`座学の復習 ${nF(q)} / 4`}</p></div>`;e.hidden=false;if(snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}clearTimeout(pt);pt=setTimeout(()=>e.hidden=true,2100)}
 $('#pon').addEventListener('click',()=>{clearTimeout(pt);$('#pon').hidden=true});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('opn' in d)opNext();else if(d.tn){tune(d.tn);save()}else if('hs' in d)sndOn(!snd);else if('spin' in d){const t=$('.hm .tr');t.style.transform=`rotate(${(sp1+=360)}deg)`}else if('bs' in d)bossShow();else if(d.ch)answer(d.ch=='1');else if(d.rcv)opGo(d.rcv=='1');else if('sb' in d)sndOn(!snd);else if('skip' in d){if(!S.op&&!S.pf&&!op.classList.contains('boss'))nav('home','town');opEnd()}else if('op' in d)opShow();else if(d.v)nav(d.v);else if(d.m){S.m=d.m;save();sub=null;draw(1)}else if(d.open)nav(R[d.open]?'ride':L[d.open]?'study':'juku',d.open);
+ if('opn' in d)opNext();else if(d.tn){tune(d.tn);save()}else if('hs' in d)sndOn(!snd);else if('spin' in d){const t=$('.hm .tr');t.style.transform=`rotate(${(sp1+=360)}deg)`}else if('bs' in d)bossShow();else if(d.ch)answer(d.ch=='1');else if(d.rcv)opGo(d.rcv=='1');else if('sb' in d)sndOn(!snd);else if('skip' in d){if(!S.op&&!S.pf&&!op.classList.contains('boss'))nav('home','town');opEnd()}else if('op' in d)opShow();else if(d.v)nav(d.v);else if(d.m){S.m=d.m;save();sub=null;draw(1)}else if(d.open)nav(L[d.open]?'study':'juku',d.open);
  else if(d.pg){const c=$('#cards');c.scrollBy({left:d.pg*c.clientWidth*.88,behavior:'smooth'})}
  else if('tz' in d)zone(null,1);else if(d.tg)d.tg=='hk'?pick('北海道'):zone(d.tg,1);else if(d.pf)pick(d.pf);else if(d.rg){const f=sub=='town';S.rg=d.rg;S.pf=d.pq;save();if(f)nav('home');else{nav('juku');$('.here')?.scrollIntoView({block:'center'})}}
+ else if(d.at){const q=d.at;if(S.m=='s')return;if(S.at[q]){delete S.at[q];S.it=S.it.filter(x=>x!=q+'at');save();draw()}else{S.at[q]=1;save();draw();pon('at')}}
  else if(d.z)start(d.z);
  else if(d.za){const q=S.J.l[S.J.i];q[2]=+d.za;S.z[q[0]]=q[2]===0?1:0;save();draw();$('[data-zn]').scrollIntoView({behavior:'smooth',block:'nearest'})}
- else if('zn' in d){S.J.i++;save();draw(1)}
+ else if('zn' in d){S.J.i++;if(S.J.i>=S.J.l.length)part('qz');save();draw(1)}
  else if('play' in d)play();
  else if(d.ask){const x=S.rp[sub]||{a:[]};x.a.push(+d.ask);S.rp[sub]=x;save();draw()}
- else if(d.rec){S.rp[sub].p=+d.rec;save();draw();$('.res').scrollIntoView({behavior:'smooth',block:'center'})}
+ else if(d.rec){S.rp[sub].p=+d.rec;if(+d.rec==C[sub].ok)part('rl');save();draw();$('.res').scrollIntoView({behavior:'smooth',block:'center'})}
  else if('again' in d){delete S.rp[sub];save();draw(1)}
  else if(d.q){S.q[sub]=+d.q;fin1(sub);save();draw()}
  else if(d.s){const x=rx(sub),[i,n]=d.s.split(',').map(Number);x.m=$('#memo').value;x.s[i]=x.s[i]==n?0:n;S.k[sub]=x;save();draw()}else if(d.se){se=d.se;pk[2]=null;draw()}else if(d.pk){const[i,x]=d.pk.split(',').map(Number);pk[i]=pk[i]===x?null:x;draw()}else if(d.cm){cm=+d.cm;draw()}else if(d.rk)nav('ride',d.rk)
- else if(b.id=='ok'){const x=rx(sub),a=sub.split('|'),nw=!x.ok;x.m=$('#memo').value.trim();x.ok=1;S.k[sub]=x;if(nw){const g=[1,2,3].map(i=>(a[0]=='w'?'r':'u')+i).find(i=>!S.done[i]);if(g)fin1(g)}pk=[+a[1],+a[2],null];save();nav('ride')}});
+ else if(b.id=='ok'){const x=rx(sub),a=sub.split('|'),nw=!x.ok;x.m=$('#memo').value.trim();x.ok=1;S.k[sub]=x;if(nw&&fresh().some(x=>x[1]=='ride'))pend='ride';pk=[+a[1],+a[2],null];save();nav('ride')}});
 document.addEventListener('input',e=>{if(e.target.id=='word'){S.word=e.target.value;save();const m=$('#mine');if(m)m.textContent=S.word||'ここに、あなたのひとこと'}
  if(e.target.id=='memo'){const x=rx(sub);x.m=e.target.value;S.k[sub]=x;save()}});
 // ===== 音（オリジナル曲。snd/a=届く b_=バトル曲 c_=ハンコと締め。o=オーケストラ r=ロック w=和風。楽器音と和太鼓はFluidR3 GM（MITライセンス）、大太鼓の胴鳴りはVCSL（CC0）） =====
