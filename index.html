@@ -47,7 +47,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .wl .em{width:min(18vw,9.800vh,84px);display:block;margin:0 auto;flex:none}/* 判子は最後の一文に添える */.wl .ed{position:relative}.wl .hk{position:absolute;left:100%;top:50%;width:2.850em;max-width:none;margin:.050em 0 0 .750em;rotate:-7deg}
 .wl .tx{flex:1;min-height:0;font-size:min(2.200vh,4.080vw,18px);line-height:1.56;white-space:nowrap;text-align:center;display:flex;gap:.560em;flex-direction:column;justify-content:space-between;padding:min(.800vh,7px) 0 0}.wl h2{font:400 1.340em/1.380 'Zen Antique Soft','Shippori Mincho B1',serif;margin:0 0 .150em}.wl h2 span{display:block;font-size:.870em}
 @media(max-height:660px){.wl .tx{line-height:1.42}}
-#op.wel .let{animation:none;transform:translateY(-110vh) rotate(-6deg);transition:transform .55s cubic-bezier(.6,0,.9,.5)}#op.wel .wl{opacity:1;visibility:visible;transform:none}#op.boss .wl{display:none}
+/* ホームに切り替わってから、その上に届く */#op.home{background:#14181a00;transition:background .4s}#op.home .trk,#op.home .env,#op.home .let,#op.home .skip,#op.home:not(.wel) .ft{display:none}#op.home.wel{background:#14181a8c}#op.wel .wl{opacity:1;visibility:visible;transform:none}#op.home.bye{background:#14181a00;pointer-events:none}#op.bye .wl{transform:translateY(-115vh) rotate(-4deg);transition:transform .5s cubic-bezier(.6,0,.9,.5)}#op.bye .ft{opacity:0;transition:opacity .15s}#op.boss .wl{display:none}
 #op .gt{display:none}#op.gate>*{display:none}#op.gate{background:#14181a;color:#fff}#op.gate .skip:not(.snd){display:block}#op.gate .gt{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;text-align:center;padding:60px 20px max(18px,env(safe-area-inset-bottom))}
 .gt i{align-self:end;width:min(112px,17vh);margin-bottom:34px;animation:beat 1.05s ease-out infinite}.gt i img{display:block;width:100%}@keyframes beat{0%,46%,100%{transform:scale(1)}10%{transform:scale(1.14)}20%{transform:scale(1.02)}30%{transform:scale(1.09)}}
 .gt h2{font-family:'Shippori Mincho B1','Yu Mincho','Hiragino Mincho ProN',serif;font-weight:800;font-size:clamp(30px,9vw,44px);line-height:1.5}.gt div{align-self:end;width:100%;max-width:420px}.gt .go{background:#d93a25;color:#fff}.gt small{color:#c3cccf}.gt .tn{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin:6px 0 16px}.gt div .tn button{margin:0;border:1.5px solid #566064;border-radius:12px;font-size:15px;font-weight:700}.gt .tn [aria-pressed=true]{background:#fff;color:#14181a;border-color:#fff}.gt .go+button{width:100%;font-weight:700;font-size:15px;margin-top:4px}
@@ -407,12 +407,14 @@ function say(t,done,from=0){clearInterval(ty);const p=$('#say'),fin=()=>{clearIn
 const choose=()=>{$('#cho').innerHTML=`<button data-ch="1">受けて立つ</button>${fear<FEAR.length?`<button data-ch="0">${fear?'まだ':'ちょっと'} こわい</button>`:''}`};
 // 端末の文字サイズで紙からはみ出すときは、入るまで少しずつ小さくする
 function fitw(){const t=$('.wl .tx'),k=$('.wl .hk');k.style.display='none';t.style.fontSize='';let z=parseFloat(getComputedStyle(t).fontSize);const over=()=>t.scrollWidth>t.clientWidth+4||t.scrollHeight>t.clientHeight+2;while(over()&&z>10){z-=.5;t.style.fontSize=z+'px'}k.style.display=''}
-function opNext(){const c=op.classList;if(c.contains('boss')||c.contains('out')||c.contains('yes')&&!c.contains('wel'))return;const g=$('#opgo');
- if(c.contains('wel')){g.disabled=true;if(snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}wh.className='run2';wh.hidden=false;c.add('out');later(()=>opEnd(0),950);return}
- if(!c.contains('open')){c.add('open');song('b');$('#opgo').textContent='挑戦を受ける';$('#opgo').focus({preventScroll:true});return}
- c.add('yes');g.disabled=true;nav('home',S.rg?null:'town');song('c');
- // ハンコを見せてから、ようこその手紙が届く
- later(()=>{fitw();g.style.visibility='hidden';c.add('wel')},2000);later(()=>{g.textContent='はじめる';g.disabled=false;g.style.visibility='';g.focus({preventScroll:true})},3000)}
+function opNext(){const c=op.classList;if(c.contains('boss')||c.contains('yes')||c.contains('bye')||c.contains('home')&&!c.contains('wel'))return;const g=$('#opgo');
+ if(c.contains('wel')){g.disabled=true;if(snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}if(!S.rg)nav('home','town');c.add('bye');later(()=>opEnd(0),520);return}
+ if(!c.contains('open')){c.add('open');song('b');g.textContent='挑戦を受ける';g.focus({preventScroll:true});return}
+ c.add('yes');g.disabled=true;nav('home');song('c');
+ // ハンコを見せる → タイヤが横切ってホームに切り替わる → ホームの上に、ようこその手紙が届く
+ later(()=>{wh.className='run2';wh.hidden=false;c.add('out')},1700);
+ later(()=>{wh.hidden=true;op.className='home'},2650);
+ later(()=>{fitw();g.textContent='はじめる';c.add('wel')},3400);later(()=>{g.disabled=false;g.focus({preventScroll:true})},4300)}
 // 塾長は、はじめて塾に入ったときに登場
 function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
  later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose,10),650)),850)};Promise.all([...document.querySelectorAll('#bos img')].map(i=>i.decode?i.decode().catch(()=>0):0)).then(go);setTimeout(go,500)}
