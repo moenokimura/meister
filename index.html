@@ -443,7 +443,7 @@ const T=[['home','ホーム','<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>'],['study
 function draw(top){stop();document.body.classList.toggle('ob',sub=='town'||sub=='region');
  $('#v').innerHTML=sub?(sub=='quiz'?V.quiz():sub=='region'||sub=='town'?V.region():L[sub]?V.lesson(sub):C[sub]?V.role(sub):V.score(sub)):V[view]();
  $('#nav').innerHTML=T.map(([k,n,p])=>`<button data-v="${k}" ${k==view||k=='ride'&&view=='compare'?'aria-current="page"':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></i>${n}</button>`).join('');
- if(top)scrollTo(0,0);if(sub=='region'||sub=='town')zone(null)}
+ if(top)scrollTo(0,0);if(sub=='region'||sub=='town')zone(S.pf&&S.rg!='hk'?S.rg:null)}
 const nav=(v,s=null)=>{view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.bs&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
 // はじめて終わった項目に、朱印をポン
 let pend=null,pt=0;const TON=new Audio('snd/ton.mp3');TON.preload='auto';
