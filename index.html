@@ -55,7 +55,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 #op .bos{display:none}#op.boss .bos{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 14px max(18px,env(safe-area-inset-bottom))}#op.boss .ft,#op.boss .let{display:none}
 #op.boss .mid{display:none}
 .jt{position:absolute;left:max(4vw,calc(50vw - 300px));top:max(76px,9vh);width:min(46vw,230px,27vh);animation:jtt .28s .78s cubic-bezier(.6,0,.9,.4) both}@keyframes jtt{from{transform:scale(2.4) rotate(-9deg);opacity:0}30%{opacity:1}}
-.fig{height:min(50vh,470px);aspect-ratio:528/785;margin:0 0 -8px;position:relative;animation:jp .42s .32s cubic-bezier(.2,1.35,.5,1) both}.fig img{display:block;width:100%}@keyframes jp{from{transform:translate3d(0,100vh,0)}to{transform:none}}
+.fig{height:min(50vh,470px);aspect-ratio:528/785;margin:0 0 -8px;position:relative;animation:jp .42s .32s cubic-bezier(.2,1.35,.5,1) both}.fig img{display:block;width:100%}.fig .ng{position:absolute;right:-3%;bottom:0;width:auto;height:90%;max-width:none;visibility:hidden}.fig.mad img{visibility:hidden}.fig.mad .ng{visibility:visible;animation:mad .5s both}@keyframes mad{0%{transform:scale(.9)}25%{transform:scale(1.05) rotate(-2deg)}45%{transform:rotate(2deg)}65%{transform:rotate(-1.5deg)}100%{transform:none}}@keyframes jp{from{transform:translate3d(0,100vh,0)}to{transform:none}}
 
 .box{position:relative;width:100%;max-width:440px;min-height:172px;background:#fffdf8;border:4px solid #1b2022;border-radius:14px;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 5px #1b2022;padding:18px 20px 12px;font-weight:700;animation:put2 .2s .04s both;cursor:pointer}
 .box p{font-size:clamp(17px,4.900vw,20px);line-height:1.6;white-space:pre-wrap;min-height:4.8em}#cho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin-top:6px}#cho button{text-align:left;font-weight:700;font-size:min(17px,4.400vw);padding:0 0 0 20px;position:relative;white-space:nowrap}
@@ -79,7 +79,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .next em .in{display:block;width:42px;height:42px;margin:-6px 0}
 #pon{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#0c1114a6;animation:fd .15s both;cursor:pointer}#pon[hidden]{display:none}@keyframes fd{from{opacity:0}}
 #pon div{width:min(74vw,290px);background:url(img/paper.webp) 0 0/100% 100% #fbf7ee;color:#1b2022;border-radius:4px;box-shadow:0 18px 40px #0008;padding:24px 20px 20px;text-align:center;animation:cd .22s both,hit .22s .27s}@keyframes cd{from{transform:translateY(18px) scale(.96)}}
-#pon b{display:block;font-size:19px;line-height:1.45}#pon img{display:block;width:118px;margin:14px auto 12px;rotate:-6deg;animation:st .2s .1s cubic-bezier(.6,0,.9,.4) both}@keyframes st{from{transform:scale(2.7);opacity:0}30%{opacity:1}}#pon p{font-weight:700;font-size:15px}
+#pon b{display:block;font-size:19px;line-height:1.45}#pon img{display:block;width:118px;margin:14px auto 12px;rotate:-6deg;animation:st .2s .1s cubic-bezier(.6,0,.9,.4) both}@keyframes st{from{transform:scale(2.7);opacity:0}30%{opacity:1}}#pon p{font-weight:700;font-size:17px;line-height:1.5}#pon p strong{display:block;font-size:20px;font-weight:900;color:#d93a25}#pon p strong.n{display:inline;font-size:28px;margin:0 3px;vertical-align:-2px}#pon p small{display:block;font-size:14px;color:#4c585c;margin-top:2px}
 #op.boss #say{min-height:5.1em}#op.boss #cho{min-height:50px}
 /* ホーム */
 /* 試乗 */
@@ -480,8 +480,11 @@ let pend=null,pt=0;const TON=new Audio('snd/ton.mp3');TON.preload='auto';
 // クイズとロープレは、いま進んでいる試乗会の分として数える
 const part=k=>{const q=cs();if((q=='w'||SU)&&!S[k][q]){S[k][q]=1;pend=k}};
 const fin1=id=>{if(!S.done[id])pend=id;S.done[id]=1};
+// 項目が1つ終わったときのひとこと。次のランクまで、あといくつかを伝える
+const cheer=(q,up)=>{const n=count(),nx=n<6?`「${RANK[(n/2|0)+1]}」`:'授与式';if(n==8)return '<strong>ぜんぶ達成！</strong>授与式で待ってるよ。';
+ return up?`${nT(q)==4?SN[q]+'、クリア！<br>':''}<strong>「${rank()}」になった！</strong><small>${nx}まで、あと${2-n%2}つ</small>`:`あと<strong class="n">${2-n%2}</strong>つで${nx}！`};
 function pon(id){const e=$('#pon'),mz=id=='aw',f=fresh(),q=f[0]?.[0]||(L[id]?(sum(id)?'s':'w'):cs()),t=f.map(x=>TK.find(k=>k[0]==x[1])[1]).join('・'),qr=!f.length&&!L[id],up=f.length&&rankOf(count())!=rankOf(count()-f.length);S.it.push(...f.map(x=>x[0]+x[1]));save();
- e.innerHTML=mz?'<div><b>マイスター</b><img src="img/hanko.webp" alt="朱印"><p>今日から、あなたがマイスター。</p></div>':`<div><b>${f.length?t:qr?'クイズ・ロープレ':name(id)}</b><img src="img/hanko.webp" alt="朱印"><p>${count()==8?'ぜんぶ達成！授与式で待ってるよ。':f.length?(nT(q)==4?SN[q]+'、クリア！':'タイヤの溝に、色がついた！')+(up?`<br>ランクが「${rank()}」に上がった！`:''):qr?S.qz[q]?'あとは、接客の練習をひとり。':'あとは、塾で5問。':`座学の復習 ${nC(q)}`}</p></div>`;e.hidden=false;if(snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}clearTimeout(pt);pt=setTimeout(()=>e.hidden=true,2100)}
+ e.innerHTML=mz?'<div><b>マイスター</b><img src="img/hanko.webp" alt="朱印"><p>今日から、あなたがマイスター。</p></div>':`<div><b>${f.length?t:qr?'クイズ・ロープレ':name(id)}</b><img src="img/hanko.webp" alt="朱印"><p>${f.length?cheer(q,up):qr?S.qz[q]?'あとは、接客の練習をひとり。':'あとは、塾で5問。':`座学の復習 ${nC(q)}`}</p></div>`;e.hidden=false;if(snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}clearTimeout(pt);pt=setTimeout(()=>e.hidden=true,f.length?3000:2100)}
 $('#pon').addEventListener('click',()=>{clearTimeout(pt);$('#pon').hidden=true});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('opn' in d)opNext();else if(d.tn){tune(d.tn);save()}else if('hs' in d)sndOn(!snd);else if('spin' in d){const t=$('.hm .tr');t.style.transform=`rotate(${(sp1+=360)}deg)`}else if('bs' in d)bossShow();else if(d.ch)answer(d.ch=='1');else if(d.rcv)opGo(d.rcv=='1');else if('sb' in d)sndOn(!snd);else if('skip' in d){if(!S.op&&!S.pf&&!op.classList.contains('boss'))nav('home','town');opEnd()}else if('op' in d)opShow();else if(d.v)nav(d.v);else if(d.m){S.m=d.m;save();sub=null;draw(1)}else if(d.open)nav(L[d.open]?'study':'juku',d.open);
@@ -538,9 +541,10 @@ function opNext(){const c=op.classList;if(c.contains('boss')||c.contains('yes')|
 function wel(){const c=op.classList,g=$('#opgo');if(op.hidden||!c.contains('home')||c.contains('wel'))return;fitw();g.textContent='はじめる';c.add('wel');later(()=>{g.disabled=false;g.focus({preventScroll:true})},900)}
 op.addEventListener('click',()=>wel());
 // 塾長は、はじめて塾に入ったときに登場
-function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
+function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('.fig')?.classList.remove('mad');$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
  later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose,10),650)),850)};Promise.all([...document.querySelectorAll('#bos img')].map(i=>i.decode?i.decode().catch(()=>0):0)).then(go);setTimeout(go,500)}
-function answer(y){if(!y){say(FEAR[fear++],choose);return}say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
+function answer(y){const f=$('.fig');if(!y){say(FEAR[fear++],choose);f?.classList.toggle('mad',fear==FEAR.length);return} // 最後まで「こわい」を選ぶと、歯をくいしばる
+ f?.classList.remove('mad');say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
 tune('o');sndOn(!!S.sn);if(!S.op)opShow();
 const hash=()=>{const h=location.hash.slice(1);view=h=='compare'||T.some(t=>t[0]==h)?h:'home';sub=null;draw(1)};addEventListener('hashchange',hash);hash();
 }
