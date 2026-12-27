@@ -47,7 +47,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .wl .em{width:min(18vw,9.800vh,84px);display:block;margin:0 auto;flex:none}/* 判子は最後の一文に添える */.wl .ed{position:relative}.wl .hk{position:absolute;left:100%;top:50%;width:2.850em;max-width:none;margin:.050em 0 0 .750em;rotate:-7deg}
 .wl .tx{flex:1;min-height:0;font-size:min(2.200vh,4.080vw,18px);line-height:1.56;white-space:nowrap;text-align:center;display:flex;gap:.560em;flex-direction:column;justify-content:space-between;padding:min(.800vh,7px) 0 0}.wl h2{font:400 1.340em/1.380 'Zen Antique Soft','Shippori Mincho B1',serif;margin:0 0 .150em}.wl h2 span{display:block;font-size:.870em}
 @media(max-height:660px){.wl .tx{line-height:1.42}}
-/* ホームに切り替わってから、その上に届く */#op.home{background:#14181a00;transition:background .4s}#op.home .trk,#op.home .env,#op.home .let,#op.home .skip,#op.home:not(.wel) .ft{display:none}#op.home.wel{background:#14181a8c}#op.wel .wl{opacity:1;visibility:visible;transform:none}#op.home.bye{background:#14181a00;pointer-events:none}#op.bye .wl{transform:translateY(-115vh) rotate(-4deg);transition:transform .5s cubic-bezier(.6,0,.9,.5)}#op.bye .ft{opacity:0;transition:opacity .15s}#op.boss .wl{display:none}
+/* ホームに切り替わってから、その上に届く */#op.home{background:#14181a00}#op.home.wel{transition:background .4s}#op.home .trk,#op.home .env,#op.home .let,#op.home .skip,#op.home:not(.wel) .ft{display:none}#op.home.wel{background:#14181a8c}#op.wel .wl{opacity:1;visibility:visible;transform:none}#op.home.bye{background:#14181a00;pointer-events:none}#op.bye .wl{transform:translateY(-115vh) rotate(-4deg);transition:transform .5s cubic-bezier(.6,0,.9,.5)}#op.bye .ft{opacity:0;transition:opacity .15s}#op.boss .wl{display:none}
 #op .gt{display:none}#op.gate>*{display:none}#op.gate{background:#14181a;color:#fff}#op.gate .skip:not(.snd){display:block}#op.gate .gt{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;text-align:center;padding:60px 20px max(18px,env(safe-area-inset-bottom))}
 .gt i{align-self:end;width:min(112px,17vh);margin-bottom:34px;animation:beat 1.05s ease-out infinite}.gt i img{display:block;width:100%}@keyframes beat{0%,46%,100%{transform:scale(1)}10%{transform:scale(1.14)}20%{transform:scale(1.02)}30%{transform:scale(1.09)}}
 .gt h2{font-family:'Shippori Mincho B1','Yu Mincho','Hiragino Mincho ProN',serif;font-weight:800;font-size:clamp(30px,9vw,44px);line-height:1.5}.gt div{align-self:end;width:100%;max-width:420px}.gt .go{background:#d93a25;color:#fff}.gt small{color:#c3cccf}.gt .tn{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin:6px 0 16px}.gt div .tn button{margin:0;border:1.5px solid #566064;border-radius:12px;font-size:15px;font-weight:700}.gt .tn [aria-pressed=true]{background:#fff;color:#14181a;border-color:#fff}.gt .go+button{width:100%;font-weight:700;font-size:15px;margin-top:4px}
@@ -100,6 +100,13 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .sh{background:#fffdf8;border-radius:30px 30px 0 0;padding:20px 20px 22px}.sh .ln{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sh .ln b{font-size:16px;font-weight:900}.sh .ln span{display:flex;gap:2px}.sh .ln svg{width:24px;display:block}
 .bk{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border-radius:22px;padding:14px 18px;font-weight:900;font-size:17px;line-height:1.35;background:var(--c);color:var(--t,#fff);box-shadow:0 6px 0 var(--e);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.bk:active{transform:translateY(5px);box-shadow:0 1px 0 var(--e)}
 .bk small{display:block;font-size:14px;font-weight:700;color:inherit;opacity:.88}.bk.big{font-size:min(23px,5.900vw)}.bk.big>svg{width:36px;flex:none}.bk .nx{animation:nx 1.6s ease-in-out infinite}@keyframes nx{50%{transform:translateX(5px)}}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.two .bk{min-height:54px;padding:10px 16px}
+/* 音楽に合わせて組み上がる（0秒＝挑戦を受けるを押したとき。最後の音は4.2秒） */
+@media(prefers-reduced-motion:no-preference){
+.bld .ty button{animation:bd1 .5s 4.15s cubic-bezier(.3,1.6,.5,1)}@keyframes bd1{35%{transform:scale(1.06)}}
+.bld .tr{animation:bdr 2.35s 1.85s cubic-bezier(.3,.1,.3,1) both}@keyframes bdr{from{transform:rotate(-360deg)}to{transform:rotate(0)}}
+.bld .gv path{animation:bdg .22s calc(1.950s + var(--i)*.155s) both}.bld .gv.of path{animation:bdg .22s calc(1.950s + var(--i)*.155s) both,bdo .5s 4.4s forwards}@keyframes bdg{from{fill:#3b4448}40%{fill:#fff}to{fill:var(--w)}}@keyframes bdo{from{fill:var(--w)}to{fill:#3b4448}}
+.bld .hb{transform-origin:200px 200px;animation:bdp .4s 4.05s cubic-bezier(.3,1.7,.5,1) both}
+.bld .ln,.bld .bk{animation:bdp .38s 2.750s cubic-bezier(.3,1.5,.5,1) both}.bld .bk.big{animation-delay:3.1s}.bld .two .bk{animation-delay:3.5s}.bld .two .bk+.bk{animation-delay:3.850s}@keyframes bdp{from{transform:scale(.5);opacity:0}50%{opacity:1}}}
 @media(prefers-reduced-motion:reduce){.hm .nw,.bk .nx{animation:none}.hm .tr{transition:none}}
 /* カード */
 .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 20px;scrollbar-width:none}
@@ -277,12 +284,14 @@ const svg=k=>`<svg viewBox="0 0 120 90" aria-hidden="true">${art[k]}</svg>`;
 const chev=(c,k='')=>`<svg viewBox="0 0 40 34" aria-hidden="true" class="${k}"><path d="M2 2h22l13 15-13 15H2l13-15z" fill="${c}"/></svg>`;
 // 真ん中の表示。0=段位 1=回ごとの残り 2=文字なし（朱印）
 let HUB=0,sp1=0;
+// 挑戦を受けたあとの見せ方。1=音楽に合わせてホームが組み上がる 2=音楽を短くしてすぐ手紙（アドレスの最後に ?1 か ?2）
+const VR=/[?&]2(?!\d)/.test(location.search)?2:1,VT=/[?&][12](?!\d)/.test(location.search);
 function tire(nw){sp1=0;const s1=isDone(O[6])&&O.slice(0,7).every(isDone),left=O.filter(i=>!!sum(i)==s1&&!isDone(i)).length,all=count()==O.length;let b='';
  O.forEach((id,i)=>{const k=i%7,a=sum(id)?14+k*25.3:-(14+k*25.3),on=isDone(id),c=on?(sum(id)?'#ffb917':'#4fb4d0'):'#3b4448';
-  b+=`<g transform="rotate(${a} 200 200)"><g class="${id==nw?'nw':''}"><path d="M172 20L200 34l28-14v26l-28 14-28-14z" fill="${c}"/><path d="M178 66l22 10 22-10v13l-22 10-22-10z" fill="${c}" opacity="${on?.75:1}"/></g></g>`});
+  b+=`<g transform="rotate(${a} 200 200)"><g class="gv${on?'':' of'}${id==nw?' nw':''}" style="--i:${sum(id)?13-k:k};--w:${sum(id)?'#ffb917':'#4fb4d0'}"><path d="M172 20L200 34l28-14v26l-28 14-28-14z" fill="${c}"/><path d="M178 66l22 10 22-10v13l-22 10-22-10z" fill="${c}" opacity="${on?.75:1}"/></g></g>`});
  const tx=(a,c,z)=>`<g text-anchor="middle" fill="#1b2022"><text x="200" y="${z>50?168:172}" font-size="19" font-weight="700">${a}</text><text x="200" y="${z>50?238:228}" font-size="${z}" font-weight="900">${c}</text></g>`;
  const h=all?tx('ぜんぶ達成','授与式へ',36):HUB==0?tx('いまの段位',rank(),58):HUB==1?tx(s1?'夏の回':'冬の回',`あと${left}つ`,46):'<image href="img/hanko.webp" x="133" y="133" width="134" height="134" transform="rotate(-7 200 200)"/>';
- return `<svg viewBox="0 0 400 400" role="img" aria-label="${O.length}本の溝のうち${count()}本に色がついたタイヤ"><circle cx="200" cy="200" r="197" fill="#1b2022"/><circle cx="200" cy="200" r="188" fill="#262d30"/><g class="tr">${b}</g><circle cx="200" cy="200" r="102" fill="#14181a"/><circle cx="200" cy="200" r="94" fill="#fff"/>${h}</svg>`}
+ return `<svg viewBox="0 0 400 400" role="img" aria-label="${O.length}本の溝のうち${count()}本に色がついたタイヤ"><circle cx="200" cy="200" r="197" fill="#1b2022"/><circle cx="200" cy="200" r="188" fill="#262d30"/><g class="tr">${b}</g><circle cx="200" cy="200" r="102" fill="#14181a"/><circle cx="200" cy="200" r="94" fill="#fff"/><g class="hb">${h}</g></svg>`}
 const item=id=>`<button class="next" data-open="${id}"><i class="${isDone(id)?(sum(id)?'s':'w'):''}"></i><span><b>${name(id)}</b><small>${kind(id)}</small></span><em>${isDone(id)?`<img class="in" src="img/hanko.webp" alt="できた" style="rotate:${O.indexOf(id)*37%17-8}deg">`:sum(id)&&S.m=='w'?'夏の回で':'ひらく'}</em></button>`;
 const cust=id=>{const x=S.rp[id];return `<button class="next" data-open="${id}">${face(C[id].f)}<span><b>${C[id].n}</b><small>${RG[C[id].g].n}のお客さん</small></span><em>${x?.p!=null?(x.p==C[id].ok?'ぴったり':'もう一度'):'話す'}</em></button>`};
 const roles=(all)=>S.rg?`<div class="here"><span><small>わたしの勤務地</small><b>${RG[S.rg].n}</b></span><button data-open="region">変える</button></div>${all?`<p style="margin-top:10px"><b>${RG[S.rg].n}の冬</b>　${RG[S.rg].t}</p>`:''}${(all?ids():[ids().find(i=>S.rp[i]?.p!=C[i].ok)||ids()[0]]).map(cust).join('')}`:`<p style="margin:6px 0 14px">勤務地を選ぶと、その土地のお客さんが来る。</p><button class="go" data-open="region">勤務地を選ぶ</button>`;
@@ -388,7 +397,7 @@ document.addEventListener('input',e=>{if(e.target.id=='word'){S.word=e.target.va
 // ===== 音（オリジナル曲。snd/a=届く b_=バトル曲 c_=ハンコと締め。o=オーケストラ r=ロック w=和風。楽器音と和太鼓はFluidR3 GM（MITライセンス）、大太鼓の胴鳴りはVCSL（CC0）） =====
 const AU={};for(const k of['a','b','c']){const x=AU[k]=new Audio();x.preload='auto';x.loop=k=='b'}
 const src=(x,u)=>{if(x.u==u)return;x.u=u;x.src=u;fetch(u).then(r=>r.ok?r.blob():0).then(f=>{if(f&&x.paused&&x.u==u)x.src=URL.createObjectURL(new Blob([f],{type:'audio/mpeg'}))}).catch(()=>{})};
-function tune(k){S.tn=k;src(AU.a,'snd/a.mp3');src(AU.b,`snd/b_${k}.mp3`);src(AU.c,k=='o'?'snd/c_taikoI.mp3':`snd/c_${k}.mp3`);document.querySelectorAll('[data-tn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tn==k))}
+function tune(k){S.tn=k;src(AU.a,'snd/a.mp3');src(AU.b,`snd/b_${k}.mp3`);src(AU.c,k=='o'?VR==2?'snd/c_short.mp3':'snd/c_taikoI.mp3':`snd/c_${k}.mp3`);document.querySelectorAll('[data-tn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tn==k))}
 let snd=false;const lab=t=>$('#sb').textContent=t;
 const hush=()=>{for(const k in AU)AU[k].pause()};
 let cur='';function song(k){hush();cur=k;const x=AU[k];if(!snd)return;x.muted=!snd;try{x.currentTime=0}catch{}const p=x.play();if(p)p.then(()=>lab(snd?'音 オン':'音 オフ')).catch(e=>{if(snd&&e.name!='AbortError')lab('音を出せませんでした')})}
@@ -400,7 +409,7 @@ $('#wh').innerHTML='<img class="rl" src="img/tire-roll.webp" alt=""><img src="im
 let ot=[];const op=$('#op'),wh=$('#wh'),later=(f,t)=>ot.push(setTimeout(f,t));
 function opShow(){ot.forEach(clearTimeout);ot=[];hush();op.className='gate';op.hidden=false;wh.hidden=true;$('#opgo').textContent='挑戦状を開く';$('#opgo').style.visibility='';$('#opgo').disabled=false;$('#app').inert=true;$('nav').inert=true}
 function opGo(on){sndOn(on);op.className='';wh.hidden=false;wh.className='';void wh.offsetWidth;wh.className='run';song('a');later(()=>{wh.hidden=true},1200)}
-function opEnd(quiet){clearInterval(ty);full=null;if(quiet!==0)hush();ot.forEach(clearTimeout);ot=[];op.hidden=true;wh.hidden=true;$('#app').inert=false;$('nav').inert=false;S.op=1;save()}
+function opEnd(quiet){$('.bld')?.classList.remove('bld');clearInterval(ty);full=null;if(quiet!==0)hush();ot.forEach(clearTimeout);ot=[];op.hidden=true;wh.hidden=true;$('#app').inert=false;$('nav').inert=false;S.op=1;save()}
 const FEAR=['「大丈夫、乗ればわかる」','「わしも 最初は こわかった」','「氷の上のほうが もっと こわいぞ」','「…もう 押すしか ないな」'];
 let ty=0,fear=0,full=null;
 function say(t,done,from=0){clearInterval(ty);const p=$('#say'),fin=()=>{clearInterval(ty);p.textContent=t;full=null;done&&done()};full=fin;p.textContent=t.slice(0,from);$('#cho').innerHTML='';if(matchMedia('(prefers-reduced-motion:reduce)').matches)return fin();let n=from;ty=setInterval(()=>{p.textContent=t.slice(0,++n);if(n>=t.length)fin()},48)}
@@ -414,12 +423,15 @@ function opNext(){const c=op.classList;if(c.contains('boss')||c.contains('yes')|
  // ハンコを見せる → タイヤが横切ってホームに切り替わる → ホームの上に、ようこその手紙が届く
  later(()=>{wh.className='run2';wh.hidden=false;c.add('out')},1700);
  later(()=>{wh.hidden=true;op.className='home'},2650);
- later(()=>{fitw();g.textContent='はじめる';c.add('wel')},3400);later(()=>{g.disabled=false;g.focus({preventScroll:true})},4300)}
+ if(VR==1)$('.hm')?.classList.add('bld');later(wel,VR==1?4850:3000)}
+// 手紙が届く。待たずに画面を押したら、すぐ届く
+function wel(){const c=op.classList,g=$('#opgo');if(op.hidden||!c.contains('home')||c.contains('wel'))return;fitw();g.textContent='はじめる';c.add('wel');later(()=>{g.disabled=false;g.focus({preventScroll:true})},900)}
+op.addEventListener('click',()=>wel());
 // 塾長は、はじめて塾に入ったときに登場
 function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
  later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose,10),650)),850)};Promise.all([...document.querySelectorAll('#bos img')].map(i=>i.decode?i.decode().catch(()=>0):0)).then(go);setTimeout(go,500)}
 function answer(y){if(!y){say(FEAR[fear++],choose);return}say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
-tune('o');sndOn(!!S.sn);if(!S.op)opShow();
+tune('o');sndOn(!!S.sn);if(!S.op||VT)opShow();
 const hash=()=>{const h=location.hash.slice(1);view=h=='compare'||T.some(t=>t[0]==h)?h:'home';sub=null;draw(1)};addEventListener('hashchange',hash);hash();
 }
 </script></body></html>
