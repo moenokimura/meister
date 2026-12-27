@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="icon" href="img/icon-192.png">
-<link rel="preload" as="image" href="img/hanko.webp"><link rel="preload" as="image" href="img/letter-cover.webp"><link rel="preload" as="image" href="img/road.webp"><link rel="preload" as="image" href="img/paper.webp"><link rel="preload" as="image" href="img/tire-emboss.webp"><link rel="preload" as="image" href="img/tire-roll.webp"><link rel="preload" as="image" href="img/tire-shade.webp">
+<link rel="preload" as="image" href="img/hanko.webp"><link rel="preload" as="image" href="img/home-bg.webp"><link rel="preload" as="image" href="img/letter-cover.webp"><link rel="preload" as="image" href="img/road.webp"><link rel="preload" as="image" href="img/paper.webp"><link rel="preload" as="image" href="img/tire-emboss.webp"><link rel="preload" as="image" href="img/tire-roll.webp"><link rel="preload" as="image" href="img/tire-shade.webp">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Antique+Soft&family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -106,7 +106,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 @media(min-height:640px){.tw .sh{min-height:calc(202px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.jp .hn,.tw .in,.jp>div,.jp .zin button,.jp .zout button{animation:none}}
 #app:has(.hm){padding-bottom:0}
-.hm{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Zen Kaku Gothic New',sans-serif;color:#1b2022;background:linear-gradient(90deg,#bfe4ef 50%,#ffcb4d 50%);min-height:calc(100dvh - 72px - env(safe-area-inset-bottom));display:flex;flex-direction:column;margin-bottom:calc(72px + env(safe-area-inset-bottom))}
+.hm{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Zen Kaku Gothic New',sans-serif;color:#1b2022;background:#4a7cb0 url(img/home-bg.webp) 50% 0/cover no-repeat;min-height:calc(100dvh - 72px - env(safe-area-inset-bottom));display:flex;flex-direction:column;margin-bottom:calc(72px + env(safe-area-inset-bottom))}
 .hm header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:min(2.200vh,18px) 12px 0 20px}.hm h1{flex:0 1 min(68vw,300px,38dvh);line-height:0;font-family:'Shippori Mincho B1','Yu Mincho','Hiragino Mincho ProN',serif;font-weight:800}.hm .of{display:block;width:min(calc(100% - 40px),460px);margin:7px 20px 0}.hm h1 svg{width:100%;display:block;overflow:visible}.hm h1 text{fill:#1b2022}
 .hm .ib{display:flex;flex:none;margin-top:-8px}.hm .ib button{width:min(44px,11vw);height:44px;padding:0;display:grid;place-items:center}.hm .ib svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
 .hm .ty{flex:1;display:grid;place-items:center;padding:6px 0 10px}.hm .ty button{width:min(78vw,360px,37.5dvh);padding:0;border-radius:50%;min-height:0;display:block;-webkit-tap-highlight-color:transparent}.hm .ty svg{display:block;width:100%;overflow:visible}
@@ -121,6 +121,9 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .bld .gv path{animation:bdg .22s calc(1.950s + var(--i)*.155s) both}.bld .gv.of path{animation:bdg .22s calc(1.950s + var(--i)*.155s) both,bdo .5s 4.4s forwards}@keyframes bdg{from{fill:#3b4448}40%{fill:#fff}to{fill:var(--w)}}@keyframes bdo{from{fill:var(--w)}to{fill:#3b4448}}
 .bld .hb{transform-origin:200px 200px;animation:bdp .4s 4.05s cubic-bezier(.3,1.7,.5,1) both}
 .bld .ln,.bld .bk{animation:bdp .38s 2.750s cubic-bezier(.3,1.5,.5,1) both}.bld .bk.big{animation-delay:3.1s}.bld .two .bk{animation-delay:3.5s}.bld .two .bk+.bk{animation-delay:3.850s}@keyframes bdp{from{transform:scale(.5);opacity:0}50%{opacity:1}}}
+/* ホームは写真の上に直接のせる */
+.hm h1 text,.hm svg.of text{fill:#fff}.hm h1 text{stroke:#fff}.hm h1 text:first-child{stroke:none}.hm svg.of path{stroke:#fff}.hm .ib{color:#fff}.hm .ty{padding:16px 0 10px}.hm .ty button{width:min(75vw,346px,36dvh)}@media(max-height:640px){.hm .ty{padding:10px 0 8px}.hm .ty button{width:27dvh}}
+.hm .sh{background:none;border-radius:0;padding-top:0}.hm .ln{background:#141a1cd1;border-radius:99px;padding:7px 14px 7px 18px}.hm .ln b{color:#fff}.hm .ln [fill="#e3e6e3"]{fill:#ffffff47}
 @media(prefers-reduced-motion:reduce){.hm .nw,.bk .nx{animation:none}.hm .tr{transition:none}}
 /* カード */
 .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 20px;scrollbar-width:none}
