@@ -89,7 +89,8 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .jp{position:relative;flex:1;display:grid;place-items:center;padding:6px 0 32px}.jp>div{position:relative;width:min(90vw,max(234px,(100dvh - 352px)/1.131),420px);aspect-ratio:350/396;container-type:inline-size}
 .jp button{position:absolute;overflow:visible;min-height:0;padding:0;border-radius:4.600cqw;background:var(--c);box-shadow:0 1.700cqw 0 var(--e);font-weight:900;font-size:5.200cqw;line-height:1.3;display:grid;place-items:center;transition:transform .12s,box-shadow .12s,background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .jp [aria-pressed=true]{transform:translateY(1.300cqw);box-shadow:0 .4cqw 0 var(--e),0 0 0 1.100cqw #fff;z-index:2}.jp>div:has(.hn) button[aria-pressed=false]{background:color-mix(in srgb,var(--c) 48%,#bfe4ef);box-shadow:0 1.700cqw 0 color-mix(in srgb,var(--e) 45%,#bfe4ef);color:#566468}.jp .hn{position:absolute;width:14.500cqw;rotate:9deg;z-index:3;pointer-events:none;animation:hnp .32s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 .5cqw .6cqw #0003)}.jp .zin button,.jp .zout button{animation:zin .32s calc(var(--i)*.03s) cubic-bezier(.2,1.3,.4,1) backwards}.jp .zin{animation:zm .3s cubic-bezier(.2,.8,.3,1)}@keyframes zm{from{transform:scale(.35)}}@keyframes zin{from{scale:.7;opacity:0}}@keyframes hnp{from{transform:scale(2.300);opacity:0}}
-.tw .sh{position:relative;min-height:172px;padding-bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}.tw .sh h2{font-size:min(22px,5.700vw);font-weight:900;line-height:1.35}.tw .sh p{font-size:15px;font-weight:700;color:#4c585c;line-height:1.55;margin:2px 0 14px;text-wrap:balance;word-break:auto-phrase}.tw .sh .hint{margin:0;text-align:center;font-size:16px}.tw .in{animation:tin .25s both}@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+.tw .sh{position:relative;min-height:172px;padding-bottom:calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}.tw .sh h2{font-size:min(22px,5.700vw);font-weight:900;line-height:1.35}.tw .sh p{font-size:15px;font-weight:700;color:#4c585c;line-height:1.55;margin:2px 0 14px;text-wrap:balance;word-break:auto-phrase}.tw .sh .hint small{font-size:14px;color:inherit}.tw .sh .hint{margin:0;text-align:center;font-size:16px}.tw .in{animation:tin .25s both}@keyframes tin{from{opacity:0;transform:translateY(8px)}}
+@media(min-height:640px){.tw .sh{min-height:calc(202px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.jp .hn,.tw .in,.jp>div,.jp .zin button,.jp .zout button{animation:none}}
 #app:has(.hm){padding-bottom:0}
 .hm{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Zen Kaku Gothic New',sans-serif;color:#1b2022;background:linear-gradient(90deg,#bfe4ef 50%,#ffcb4d 50%);min-height:calc(100dvh - 72px - env(safe-area-inset-bottom));display:flex;flex-direction:column;margin-bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -292,7 +293,7 @@ function tire(nw){sp1=0;const s1=isDone(O[6])&&O.slice(0,7).every(isDone),left=O
  return `<svg viewBox="0 0 400 400" role="img" aria-label="${O.length}本の溝のうち${count()}本に色がついたタイヤ"><circle cx="200" cy="200" r="197" fill="#1b2022"/><circle cx="200" cy="200" r="188" fill="#262d30"/><g class="tr">${b}</g><circle cx="200" cy="200" r="102" fill="#14181a"/><circle cx="200" cy="200" r="94" fill="#fff"/><g class="hb">${h}</g></svg>`}
 const item=id=>`<button class="next" data-open="${id}"><i class="${isDone(id)?(sum(id)?'s':'w'):''}"></i><span><b>${name(id)}</b><small>${kind(id)}</small></span><em>${isDone(id)?`<img class="in" src="img/hanko.webp" alt="できた" style="rotate:${O.indexOf(id)*37%17-8}deg">`:sum(id)&&S.m=='w'?'夏の回で':'ひらく'}</em></button>`;
 const cust=id=>{const x=S.rp[id];return `<button class="next" data-open="${id}">${face(C[id].f)}<span><b>${C[id].n}</b><small>${RG[C[id].g].n}のお客さん</small></span><em>${x?.p!=null?(x.p==C[id].ok?'ぴったり':'もう一度'):'話す'}</em></button>`};
-const roles=(all)=>S.rg?`<div class="here"><span><small>わたしの勤務地</small><b>${S.pf?pn(S.pf):RG[S.rg].n}</b></span><button data-open="region">変える</button></div>${all?`<p style="margin-top:10px"><b>${RG[S.rg].n}の冬</b>　${RG[S.rg].t}</p>`:''}${(all?ids():[ids().find(i=>S.rp[i]?.p!=C[i].ok)||ids()[0]]).map(cust).join('')}`:`<p style="margin:6px 0 14px">勤務地を選ぶと、その土地のお客さんが来る。</p><button class="go" data-open="region">勤務地を選ぶ</button>`;
+const roles=(all)=>S.rg?`<div class="here"><span><small>わたしの勤務地</small><b>${S.pf?pn(S.pf):RG[S.rg].n}</b></span><button data-open="region">変える</button></div>${all?`<p style="margin-top:10px"><b>${S.pf?pn(S.pf):RG[S.rg].n}の冬</b>　${S.pf?PW[S.pf][1]:RG[S.rg].t}</p>`:''}${(all?ids():[ids().find(i=>S.rp[i]?.p!=C[i].ok)||ids()[0]]).map(cust).join('')}`:`<p style="margin:6px 0 14px">勤務地を選ぶと、その土地のお客さんが来る。</p><button class="go" data-open="region">勤務地を選ぶ</button>`;
 const good=()=>Object.values(S.z).filter(x=>x==1).length,bad=()=>Z.map((_,i)=>i).filter(i=>S.z[i]==0),rank=()=>RANK[Math.min(4,good()/4|0)];
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function start(g){const all=Z.map((_,i)=>i);let l;if(g=='bad')l=mix(bad());else if(g=='all'){const f=mix(all.filter(i=>S.z[i]!=1));l=[...f,...mix(all.filter(i=>S.z[i]==1))]}else l=mix(all.filter(i=>Z[i][0]==g));
@@ -319,18 +320,66 @@ kk:{兵庫:[0,.3,2,2.2],京都:[2,0,1.9,2],滋賀:[3.9,.3,1.7,1.9],大阪:[2,2,1
 cg:{島根:[.8,0,2.2,1.6],鳥取:[3,0,2.3,1.4],山口:[0,1.6,1.6,1.7],広島:[1.6,1.6,1.8,1.7],岡山:[3.4,1.4,1.9,1.8]},
 sk:{愛媛:[0,.6,2.4,1.7],香川:[2.4,0,2.2,1.2],徳島:[2.8,1.2,2,1.6],高知:[.4,2.3,2.4,1.5]},
 ks:{長崎:[0,.6,1.5,1.8],佐賀:[1.5,.3,1.5,1.5],福岡:[3,0,1.8,1.8],大分:[4.8,.4,1.6,1.7],熊本:[2.6,1.8,2,1.8],宮崎:[4.6,2.1,1.7,2.4],鹿児島:[2.3,3.6,2.3,1.6],沖縄:[0,4.3,1.8,1.3]}};
+// 県ごとの冬の道。[色 0=県全域が豪雪地帯 1=一部 2=指定なし, ひとこと]。もと：国交省の豪雪地帯の指定・予防的通行規制区間、気象庁、県警など
+const PW={北海道:[0,'全道が豪雪地帯。平地も峠も、冬は雪と凍結の道。'],
+青森:[0,'県ぜんぶが豪雪地帯。山の酸ヶ湯では、積雪5mを超えた年も。'],
+岩手:[0,'雪は奥羽山脈側に多め。盛岡は、札幌の次に寒い県庁所在地。'],
+宮城:[1,'山沿いは豪雪地帯。平野は冬でも晴れの日が多い。'],
+秋田:[0,'県ぜんぶが豪雪地帯。冬は、くもりや雪の日が多い。'],
+山形:[0,'県ぜんぶが豪雪地帯。肘折では、積雪3mを超えた年も。'],
+福島:[1,'会津は雪が深い。浜通りは、ふだん雪が少ない。'],
+茨城:[2,'雪は少なめ。でも、冷えこんだ朝は凍った道ですべりやすい。'],
+栃木:[1,'日光や那須は豪雪地帯。国道4号の那須は、大雪で止まることも。'],
+群馬:[1,'みなかみや草津は豪雪地帯。三国峠と碓氷は、大雪で止まることも。'],
+埼玉:[2,'ふだん雪は少なめ。大雪だと、国道16号や17号が止まることも。'],
+千葉:[2,'雪は少なめ。でも、長い橋と日かげの坂は凍りやすい。'],
+東京:[2,'街の雪は少なめ。八王子の大垂水峠は、大雪で止まることも。'],
+神奈川:[2,'海側は雪が少なめ。箱根の山道は、大雪で止まることも。'],
+新潟:[0,'県ぜんぶが豪雪地帯。湯沢や津南では、積雪3mを超えた年も。'],
+富山:[0,'県ぜんぶが豪雪地帯。立山のふもとは、とくに雪が深い。'],
+石川:[0,'県ぜんぶが豪雪地帯。白山のふもとは、とくに雪が深い。'],
+福井:[0,'県ぜんぶが豪雪地帯。国道8号は、大雪で止まることも。'],
+山梨:[1,'南アルプス側は豪雪地帯。山中湖や鳴沢は、大雪で止まることも。'],
+長野:[1,'北と南で、雪の量が大きくちがう。白馬や野沢温泉は特別豪雪地帯。'],
+岐阜:[1,'飛騨は雪が深い。関ケ原は、急に大雪になりやすい。'],
+静岡:[1,'平野の雪は少なめ。箱根峠や籠坂峠、朝霧高原は凍りやすい。'],
+愛知:[2,'平野の雪は少なめ。名古屋でも、大雪だと高速道路が止まることも。'],
+三重:[2,'北部は、急な大雪に注意。名阪国道が止まることも。'],
+滋賀:[1,'北の長浜には特別豪雪地帯も。南とは、雪の量がちがう。'],
+京都:[1,'北の舞鶴や丹後は豪雪地帯。福知山の国道9号は、大雪に注意。'],
+大阪:[2,'街の雪は少なめ。奈良へ越える山道は、雪や凍結で止まることも。'],
+兵庫:[1,'北の豊岡や香美は豪雪地帯。瀬戸内側とは、冬の道がちがう。'],
+奈良:[2,'東の山あいは、雪と凍結に注意。名阪国道が止まることも。'],
+和歌山:[2,'海側の雪は少なめ。橋本や紀の川あたりは、大雪で止まることも。'],
+鳥取:[0,'県ぜんぶが豪雪地帯。国道9号や山陰道も、大雪で止まることも。'],
+島根:[1,'奥出雲や飯南は豪雪地帯。赤名峠は、大雪で止まることも。'],
+岡山:[1,'南の雪は少なめ。北の真庭や津山には、豪雪地帯もある。'],
+広島:[1,'北広島町は豪雪地帯。瀬戸内側とは、冬の道がちがう。'],
+山口:[2,'雪は少なめ。でも、国道9号の木戸山峠は大雪で止まることも。'],
+徳島:[2,'海側の雪は少なめ。池田や山城の山あいは、大雪に注意。'],
+香川:[2,'平野の雪は少なめ。徳島へ抜ける猪ノ鼻は、大雪に注意。'],
+愛媛:[2,'海側の雪は少なめ。久万高原や三坂峠は、雪道になる。'],
+高知:[2,'平野でも、積雪や凍結の日がある。山あいの大豊は、大雪に注意。'],
+福岡:[2,'街の雪は少なめ。飯塚へ越える八木山峠は、大雪で止まることも。'],
+佐賀:[2,'平野の雪は少なめ。でも大雪で、鳥栖の車が動けなくなった年も。'],
+長崎:[2,'街の雪は少なめ。雲仙の国道57号は、大雪で止まることも。'],
+熊本:[2,'街の雪は少なめ。阿蘇の滝室坂は、大雪で止まることも。'],
+大分:[2,'海側の雪は少なめ。湯布院や九重は、大雪で国道が止まった年も。'],
+宮崎:[2,'平野の雪は少なめ。えびのや高千穂の山あいは、積もる日も。'],
+鹿児島:[2,'ふだん雪は少なめ。寒波がくると、川辺峠が止まることも。'],
+沖縄:[2,'雪の心配は、ほぼなし。それでも2016年に、みぞれが降った。']};
 const pn=q=>q+(q=='北海道'?'':q=='東京'?'都':q=='大阪'||q=='京都'?'府':'県');
 let tg=null;
 // 1つの地図ぶんのブロック [印, 名前, 左, 上, 幅, 高さ, 色番号]
 function blocks(g){if(!g)return Object.keys(JP).map(k=>[`data-tg="${k}"`,RG[k].n,...JP[k]]);
  const L=Object.entries(PF[g]),W=Math.max(...L.map(([,a])=>a[0]+a[2])),H=Math.max(...L.map(([,a])=>a[1]+a[3])),u=Math.min(350/W,384/H,76),ox=(350-W*u)/2,oy=(390-H*u)/2;
- return L.map(([q,a])=>[`data-pf="${q}"`,q,ox+a[0]*u,oy+a[1]*u,a[2]*u-8,a[3]*u-13,JP[g][4]])}
+ return L.map(([q,a])=>[`data-pf="${q}"`,q,ox+a[0]*u,oy+a[1]*u,a[2]*u-8,a[3]*u-13,PW[q][0]])}
 const map=(g,l=blocks(g))=>l.map(([d,n,x,y,w,h,c],i)=>`<button ${d} aria-pressed="false" aria-label="${g?pn(n):n}" style="left:${x/3.5}%;top:${y/3.96}%;width:${w/3.5}%;height:${h/3.96}%;--c:${JC[c][0]};--e:${JC[c][1]};--i:${i}"><span>${n.replace('・','・<br>')}</span></button>`).join('');
 // 地方の地図（g=null）と都道府県の地図を切り替える
 function zone(g,mv){tg=g;const m=$('.jp>div'),f=sub=='town';m.className=mv?g?'zin':'zout':'';if(g&&mv){const a=JP[g];m.style.transformOrigin=`${(a[0]+a[2]/2)/3.5}% ${(a[1]+a[3]/2)/3.96}%`}else m.style.transformOrigin='';
  m.innerHTML=map(g);$('.tw header p').textContent=g?`${RG[g].n}のどこですか？`:'勤務地のある地方を選んでください。';
  $('#twb').innerHTML=g?'<button data-tz>地方にもどる</button>':f?'<button data-v="home">あとで</button>':'<button data-v="juku">もどる</button>';
- $('#tws').innerHTML=`<p class="hint">${g?'都道府県を押してください。':'地図のブロックを押してください。'}</p>`;
+ $('#tws').innerHTML=`<p class="hint">${g?'都道府県を押してください。':'地図のブロックを押してください。'}<br><small>色が白いほど、雪の多い地域です。</small></p>`;
  if(S.rg&&S.pf&&g==(S.rg=='hk'?null:S.rg))pick(S.pf,1);else if(!g&&S.rg)$(`[data-tg=${S.rg}]`).setAttribute('aria-pressed',true)}
 const town=()=>{return `<div class="tw"><svg class="sk" viewBox="0 0 390 719" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-400 520Q60 300 800 640V900H-400z" fill="#aedbe9"/><path d="M-400 600Q160 400 800 700V900H-400z" fill="#9dd2e2"/>${[[238,92,4],[352,150,5],[196,150,3],[366,250,4],[330,86,3],[214,206,4],[150,190,3],[372,196,3],[186,108,4]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#fff"/>`).join('')}</svg>
  <header><div><h1>あなたの町は？</h1><p></p></div><div id="twb"></div></header>
@@ -340,7 +389,7 @@ const town=()=>{return `<div class="tw"><svg class="sk" viewBox="0 0 390 719" pr
 function pick(q,quiet){const g=q=='北海道'?'hk':tg,m=$('.jp>div'),b=blocks(tg).find(x=>x[1]==q);m.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',(e.dataset.pf||e.dataset.tg)==(tg?q:g)));m.querySelector('.hn')?.remove();
  m.insertAdjacentHTML('beforeend',`<img class="hn" src="img/hanko.webp" alt="" style="left:${q=='長崎'?-4.500:Math.min(b[2]+b[4]-(b[5]<56||b[4]<96?16:28),312)/3.5}%;top:${(b[3]-26)/3.96}%">`);
  if(!quiet&&snd){try{TON.currentTime=0}catch{}TON.play().catch(()=>{})}
- $('#tws').innerHTML=`<div class="in"><h2>${pn(q)}から、ようこそ。</h2><p>${tg?RG[g].n+'の冬　':''}${RG[g].t}</p><button class="bk big" data-rg="${g}" data-pq="${q}" style="--c:#d93a25;--e:#a32716"><span>${sub=='town'?'この町ではじめる':'この町にする'}</span>${chev('#fff','nx')}</button></div>`}
+ $('#tws').innerHTML=`<div class="in"><h2>${pn(q)}から、ようこそ。</h2><p>${PW[q][1]}</p><button class="bk big" data-rg="${g}" data-pq="${q}" style="--c:#d93a25;--e:#a32716"><span>${sub=='town'?'この町ではじめる':'この町にする'}</span>${chev('#fff','nx')}</button></div>`}
 const V={
 juku(){const n=good(),b=bad().length;return `<div class="dojo"><h1>マイスター塾</h1><div class="rk"><span><small>いまの段位</small><b class="big">${rank()}</b></span><small style="text-align:right">${n>=16?`${n} / ${Z.length}問 正解`:`次の「${RANK[(n/4|0)+1]}」まで<br>あと${4-n%4}問`}</small></div>
  <div class="stp">${RANK.map((_,i)=>`<i style="--w:${Math.max(0,Math.min(1,(n-i*4)/4))*100}%"></i>`).join('')}</div></div>
