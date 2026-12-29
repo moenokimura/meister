@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>マイスターへの挑戦</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="マイスター">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="icon" href="../img/icon-192.png">
+<link rel="preload" as="image" href="op.jpg">
+<style>
+:root{--bg:#0b0d10;--ink:#f4f2ee;--sub:rgba(244,242,238,.66);--gold:#d6b36a;--line:rgba(244,242,238,.22);
+ --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+ --latin:"Helvetica Neue","Avenir Next","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.stage{position:fixed;inset:0;overflow:hidden}
+/* 動画 */
+.reel{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.reel video,.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel video{filter:brightness(.62) saturate(.78) contrast(1.05);transform:scale(1.06);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.0)}}
+.shade{position:absolute;inset:0;background:
+ linear-gradient(180deg,rgba(11,13,16,.55) 0%,rgba(11,13,16,0) 22%,rgba(11,13,16,0) 42%,rgba(11,13,16,.78) 72%,rgba(11,13,16,.94) 100%)}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+.on .reel{opacity:1}
+.blurred .reel video{filter:brightness(.34) saturate(.6) blur(6px)}
+.reel video{transition:filter 1.2s ease}
+/* 上のバー */
+.top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 18px) 24px 0;display:flex;justify-content:space-between;align-items:center;font-family:var(--latin);font-size:10.5px;letter-spacing:.24em;color:var(--sub);opacity:0;transition:opacity 1s ease .2s}
+.on .top{opacity:1}
+.top b{font-weight:600;color:var(--ink)}
+.top button{font-size:10.5px;letter-spacing:.24em;padding:8px 0 8px 12px;color:var(--sub)}
+/* 中身 */
+.hero{position:absolute;left:0;right:0;bottom:0;padding:0 28px calc(env(safe-area-inset-bottom) + 34px)}
+.mark{width:62px;height:62px;display:block;margin-bottom:26px;color:var(--gold)}
+.mark .ln{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.mark .ring{stroke-width:1.4}
+.mark .fl{fill:currentColor;opacity:0}
+.go1 .mark .ln{animation:draw 1.5s cubic-bezier(.6,.1,.2,1) forwards}
+.go1 .mark .ln.d2{animation-delay:.45s}.go1 .mark .ln.d3{animation-delay:.8s}
+.go1 .mark .fl{animation:fade .9s ease 1.5s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+.eyebrow{font-family:var(--latin);font-size:11px;letter-spacing:.32em;color:var(--gold);margin-bottom:14px}
+h1{font-size:44px;line-height:1.16;font-weight:800;letter-spacing:.02em}
+h1 .r{display:block;overflow:hidden}
+h1 .r>span{display:block;transform:translateY(105%)}
+.rise{opacity:0;transform:translateY(14px)}
+.go2 h1 .r>span{animation:up 1s cubic-bezier(.2,.7,.1,1) forwards}
+.go2 h1 .r:nth-child(2)>span{animation-delay:.12s}
+.go2 .rise{animation:rise 1s cubic-bezier(.2,.7,.1,1) forwards}
+@keyframes up{to{transform:none}}@keyframes rise{to{opacity:1;transform:none}}
+.dot{color:var(--gold)}
+.lead{margin-top:22px;font-size:15px;line-height:1.9;font-weight:500;letter-spacing:.06em}
+.go2 .lead{animation-delay:.5s}
+.name{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.7;color:var(--sub);letter-spacing:.06em}
+.go2 .name{animation-delay:.7s}
+.cta{margin-top:30px;display:flex;align-items:center;justify-content:space-between}
+.go2 .cta{animation-delay:1s}
+.start{display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 10px 0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;letter-spacing:.08em}
+.start i{width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}
+.start:active{transform:scale(.98)}
+.cta small{font-family:var(--latin);font-size:10px;letter-spacing:.28em;color:var(--sub);text-align:right;line-height:1.7}
+/* ようこそ */
+.wel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px calc(env(safe-area-inset-bottom) + 34px);opacity:0;pointer-events:none;transition:opacity .8s ease}
+.welcome .wel{opacity:1;pointer-events:auto}
+.welcome .hero{opacity:0;pointer-events:none;transition:opacity .6s ease}
+.wel .eyebrow{margin-bottom:16px}
+.wel h2{font-size:22px;line-height:1.55;font-weight:700;letter-spacing:.04em}
+.wel h2 span{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-bottom:6px;letter-spacing:.08em}
+.wel .tx{margin-top:22px;display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.95;color:rgba(244,242,238,.86);letter-spacing:.05em}
+.wel .tx p,.wel h2,.wel .eyebrow,.wel .cta{opacity:0;transform:translateY(12px)}
+.welcome .wel .tx p,.welcome .wel h2,.welcome .wel .eyebrow,.welcome .wel .cta{animation:rise 1s cubic-bezier(.2,.7,.1,1) forwards}
+.welcome .wel h2{animation-delay:.15s}
+.welcome .wel .tx p:nth-child(1){animation-delay:.5s}.welcome .wel .tx p:nth-child(2){animation-delay:.9s}.welcome .wel .tx p:nth-child(3){animation-delay:1.3s}
+.welcome .wel .cta{animation-delay:1.8s}
+@media (max-height:700px){h1{font-size:38px}.mark{width:52px;height:52px;margin-bottom:18px}.lead{margin-top:16px}.cta{margin-top:22px}.wel .tx{gap:12px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+</style></head><body>
+<div class="stage" id="s">
+ <div class="reel"><img src="op.jpg" alt=""><video src="op.mp4" poster="op.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+ <div class="shade"></div><div class="grain"></div>
+ <div class="top"><b>ALL-SEASON TIRE MEISTER</b><button data-skip>SKIP</button></div>
+
+ <section class="hero" aria-label="オープニング">
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+   <circle class="ln ring" cx="32" cy="32" r="30" pathLength="1" transform="rotate(-90 32 32)"/>
+   <path class="ln d2" pathLength="1" d="M9 46L22 24l6 8 7-14 9 18 4-5 8 15z"/>
+   <path class="ln d3" pathLength="1" d="M32 33v12M27 36l10 6M27 42l10-6"/>
+   <circle class="fl" cx="32" cy="39" r="1.8"/>
+  </svg>
+  <div class="eyebrow rise">THE MEISTER CHALLENGE 2027</div>
+  <h1><span class="r"><span>マイスターへの</span></span><span class="r"><span>挑戦</span></span></h1>
+  <p class="lead rise">オールシーズンタイヤを、<br>あなたは語れるか。</p>
+  <p class="name rise">オールシーズンタイヤ・マイスター育成体感試乗会<br>冬試乗会 ／ 夏試乗会</p>
+  <div class="cta rise"><button class="start" data-start>はじめる<i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><small>WINTER<br>SUMMER</small></div>
+ </section>
+
+ <section class="wel" aria-label="ようこそ">
+  <div class="eyebrow">WELCOME</div>
+  <h2><span>ようこそ、</span>オールシーズンタイヤ・<br>マイスター育成体感試乗会へ。</h2>
+  <div class="tx">
+   <p>雪の多い町から、ほとんど降らない町から、<br>全国の仲間が集まりました。</p>
+   <p>走る道も、出会うお客様も、みんな違います。<br>だから、答えもひとつではありません。</p>
+   <p>乗って、比べて、感じたことを言葉にして、<br>あなたの町のお客様に合う答えを<br>見つけてください。</p>
+  </div>
+  <div class="cta"><button class="start" data-home>ホームへ<i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
+ </section>
+</div>
+<script>
+(()=>{
+ const s=document.getElementById('s'),v=s.querySelector('video');
+ const t=(f,ms)=>setTimeout(f,ms);
+ const run=()=>{s.classList.add('on');t(()=>s.classList.add('go1'),500);t(()=>s.classList.add('go2'),1900)};
+ v.play&&v.play().catch(()=>{});
+ if(v.readyState>=2)run();else{v.addEventListener('loadeddata',run,{once:true});t(()=>{if(!s.classList.contains('on'))run()},1500)}
+ const welcome=()=>{s.classList.add('on','go1','go2','welcome','blurred')};
+ s.querySelector('[data-start]').onclick=welcome;
+ s.querySelector('[data-skip]').onclick=()=>{location.href='../'};
+ s.querySelector('[data-home]').onclick=()=>{location.href='../'};
+})();
+</script>
+</body></html>
