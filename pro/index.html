@@ -15,6 +15,7 @@
  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
  --latin:"Helvetica Neue","Avenir Next","Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .stage{position:fixed;inset:0;overflow:hidden}
@@ -27,8 +28,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
  linear-gradient(180deg,rgba(11,13,16,.55) 0%,rgba(11,13,16,0) 22%,rgba(11,13,16,0) 42%,rgba(11,13,16,.78) 72%,rgba(11,13,16,.94) 100%)}
 .grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
 .on .reel{opacity:1}
-.blurred .reel video{filter:brightness(.34) saturate(.6) blur(6px)}
-.reel video{transition:filter 1.2s ease}
+.reel{transition:opacity 1.6s ease,transform 1.4s cubic-bezier(.2,.7,.1,1),filter 1.4s ease}
+.blurred .reel{transform:scale(1.18);filter:blur(10px) brightness(.5) saturate(.7)}
+.blurred .shade{background:linear-gradient(180deg,rgba(11,13,16,.55) 0%,rgba(11,13,16,.35) 30%,rgba(11,13,16,.82) 58%,rgba(11,13,16,.96) 100%)}
+.shade{transition:background 1.2s ease}
+.nb{display:inline-block}
 /* 上のバー */
 .top{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 18px) 24px 0;display:flex;justify-content:space-between;align-items:center;font-family:var(--latin);font-size:10.5px;letter-spacing:.24em;color:var(--sub);opacity:0;transition:opacity 1s ease .2s}
 .on .top{opacity:1}
@@ -45,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .go1 .mark .fl{animation:fade .9s ease 1.5s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
 .eyebrow{font-family:var(--latin);font-size:11px;letter-spacing:.32em;color:var(--gold);margin-bottom:14px}
-h1{font-size:44px;line-height:1.16;font-weight:800;letter-spacing:.02em}
+h1{font-size:min(44px,calc((100vw - 56px) / 7.4));line-height:1.16;font-weight:800;letter-spacing:.02em}
 h1 .r{display:block;overflow:hidden}
 h1 .r>span{display:block;transform:translateY(105%)}
 .rise{opacity:0;transform:translateY(14px)}
@@ -65,19 +69,23 @@ h1 .r>span{display:block;transform:translateY(105%)}
 .start:active{transform:scale(.98)}
 .cta small{font-family:var(--latin);font-size:10px;letter-spacing:.28em;color:var(--sub);text-align:right;line-height:1.7}
 /* ようこそ */
-.wel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 28px calc(env(safe-area-inset-bottom) + 34px);opacity:0;pointer-events:none;transition:opacity .8s ease}
+.wel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 70px) 28px calc(env(safe-area-inset-bottom) + 30px);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .welcome .wel{opacity:1;pointer-events:auto}
 .welcome .hero{opacity:0;pointer-events:none;transition:opacity .6s ease}
-.wel .eyebrow{margin-bottom:16px}
-.wel h2{font-size:22px;line-height:1.55;font-weight:700;letter-spacing:.04em}
-.wel h2 span{display:block;font-size:14px;font-weight:500;color:var(--sub);margin-bottom:6px;letter-spacing:.08em}
-.wel .tx{margin-top:22px;display:flex;flex-direction:column;gap:16px;font-size:14px;line-height:1.95;color:rgba(244,242,238,.86);letter-spacing:.05em}
-.wel .tx p,.wel h2,.wel .eyebrow,.wel .cta{opacity:0;transform:translateY(12px)}
-.welcome .wel .tx p,.welcome .wel h2,.welcome .wel .eyebrow,.welcome .wel .cta{animation:rise 1s cubic-bezier(.2,.7,.1,1) forwards}
-.welcome .wel h2{animation-delay:.15s}
-.welcome .wel .tx p:nth-child(1){animation-delay:.5s}.welcome .wel .tx p:nth-child(2){animation-delay:.9s}.welcome .wel .tx p:nth-child(3){animation-delay:1.3s}
-.welcome .wel .cta{animation-delay:1.8s}
-@media (max-height:700px){h1{font-size:38px}.mark{width:52px;height:52px;margin-bottom:18px}.lead{margin-top:16px}.cta{margin-top:22px}.wel .tx{gap:12px;font-size:13px}}
+.wel .k{display:flex;align-items:center;gap:12px;font-family:var(--latin);font-size:10.5px;letter-spacing:.32em;color:var(--gold)}
+.wel .k::before{content:"";width:28px;height:1px;background:var(--gold)}
+.wel .hi{margin-top:22px;font-size:13px;letter-spacing:.14em;color:var(--sub)}
+.wel h2{margin-top:8px;font-size:min(22px,calc((100vw - 56px) / 14.6));line-height:1.6;font-weight:700;letter-spacing:.03em}
+.wel .tx{margin-top:26px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:18px;font-size:13.5px;line-height:2;color:rgba(244,242,238,.8);letter-spacing:.06em}
+.wel .go{margin-top:34px;display:flex;align-items:center;justify-content:space-between;width:100%;height:58px;padding:0 10px 0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;letter-spacing:.1em}
+.wel .go i{width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}
+.wel .go:active{transform:scale(.985)}
+.wel .k,.wel .hi,.wel h2,.wel .tx p,.wel .go{opacity:0;transform:translateY(12px)}
+.welcome .wel .k,.welcome .wel .hi,.welcome .wel h2,.welcome .wel .tx p,.welcome .wel .go{animation:rise 1s cubic-bezier(.2,.7,.1,1) forwards}
+.welcome .wel .hi{animation-delay:.1s}.welcome .wel h2{animation-delay:.2s}
+.welcome .wel .tx p:nth-child(1){animation-delay:.55s}.welcome .wel .tx p:nth-child(2){animation-delay:.85s}.welcome .wel .tx p:nth-child(3){animation-delay:1.15s}
+.welcome .wel .go{animation-delay:1.6s}
+@media (max-height:700px){h1{font-size:38px}.mark{width:52px;height:52px;margin-bottom:18px}.lead{margin-top:16px}.cta{margin-top:22px}.wel .tx{gap:12px;font-size:13px;margin-top:20px;padding-top:18px}.wel .go{margin-top:24px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style></head><body>
 <div class="stage" id="s">
@@ -94,20 +102,21 @@ h1 .r>span{display:block;transform:translateY(105%)}
   </svg>
   <div class="eyebrow rise">THE MEISTER CHALLENGE 2027</div>
   <h1><span class="r"><span>マイスターへの</span></span><span class="r"><span>挑戦</span></span></h1>
-  <p class="lead rise">オールシーズンタイヤを、<br>あなたは語れるか。</p>
-  <p class="name rise">オールシーズンタイヤ・マイスター育成体感試乗会<br>冬試乗会 ／ 夏試乗会</p>
+  <p class="lead rise"><span class="nb">オールシーズンタイヤを、</span><br><span class="nb">あなたは</span><span class="nb">語れるか。</span></p>
+  <p class="name rise"><span class="nb">オールシーズンタイヤ・</span><span class="nb">マイスター育成体感試乗会</span><br>冬試乗会 ／ 夏試乗会</p>
   <div class="cta rise"><button class="start" data-start>はじめる<i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><small>WINTER<br>SUMMER</small></div>
  </section>
 
  <section class="wel" aria-label="ようこそ">
-  <div class="eyebrow">WELCOME</div>
-  <h2><span>ようこそ、</span>オールシーズンタイヤ・<br>マイスター育成体感試乗会へ。</h2>
+  <div class="k">WELCOME</div>
+  <p class="hi">ようこそ、</p>
+  <h2><span class="nb">オールシーズンタイヤ・</span><span class="nb">マイスター育成体感</span><span class="nb">試乗会へ。</span></h2>
   <div class="tx">
-   <p>雪の多い町から、ほとんど降らない町から、<br>全国の仲間が集まりました。</p>
-   <p>走る道も、出会うお客様も、みんな違います。<br>だから、答えもひとつではありません。</p>
-   <p>乗って、比べて、感じたことを言葉にして、<br>あなたの町のお客様に合う答えを<br>見つけてください。</p>
+   <p><span class="nb">雪の多い町から、</span><span class="nb">ほとんど降らない町から、</span><br><span class="nb">全国の仲間が</span><span class="nb">集まりました。</span></p>
+   <p><span class="nb">走る道も、</span><span class="nb">出会うお客様も、</span><span class="nb">みんな違います。</span><br><span class="nb">だから、</span><span class="nb">答えもひとつでは</span><span class="nb">ありません。</span></p>
+   <p><span class="nb">乗って、</span><span class="nb">比べて、</span><span class="nb">感じたことを</span><span class="nb">言葉にして、</span><br><span class="nb">あなたの町の</span><span class="nb">お客様に合う答えを</span><span class="nb">見つけてください。</span></p>
   </div>
-  <div class="cta"><button class="start" data-home>ホームへ<i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>
+  <button class="go" data-home>ホームへ<i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
  </section>
 </div>
 <script>
