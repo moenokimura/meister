@@ -60,7 +60,16 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .box{position:relative;width:100%;max-width:440px;min-height:172px;background:#fffdf8;border:4px solid #1b2022;border-radius:14px;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 5px #1b2022;padding:18px 20px 12px;font-weight:700;animation:put2 .2s .04s both;cursor:pointer}
 .box p{font-size:clamp(17px,4.900vw,20px);line-height:1.6;white-space:pre-wrap;min-height:4.8em}#cho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin-top:6px}#cho button{text-align:left;font-weight:700;font-size:min(17px,4.400vw);padding:0 0 0 20px;position:relative;white-space:nowrap}
 #cho button:first-child::before{content:"";position:absolute;left:3px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:11px solid #1b2022;border-right:0;animation:bl 1s steps(2,jump-none) infinite}@keyframes bl{to{opacity:.15}}
-#op.boss{clip-path:none}#op.boss .fig,#op.boss .jt,#op.boss .box{will-change:transform,opacity;backface-visibility:hidden}
+#op.boss{clip-path:none}
+/* 塾長の登場とタイヤしゅりけん */
+#op.boss{background:radial-gradient(120% 80% at 70% 35%,#3b4a52,#14181a 70%)}#op.boss .trk{display:none}
+#op.boss::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff0d 0 6deg,#0000 6deg 14deg);animation:spd 14s linear infinite;pointer-events:none}@keyframes spd{to{transform:rotate(360deg)}}
+.fig{aspect-ratio:84/172;height:min(46vh,430px)}.fig img{image-rendering:pixelated;width:100%;height:100%}
+.fig.thr img{animation:thr .45s steps(3,end)}@keyframes thr{30%{transform:translateX(-10px) rotate(-6deg)}60%{transform:translateX(4px)}}
+#op .shk{position:fixed;left:0;top:0;width:34px;height:34px;image-rendering:pixelated;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 0 #0006)}
+#op.hit .bos{animation:shk .36s cubic-bezier(.3,.6,.4,1)}@keyframes shk{15%{transform:translate(-9px,5px)}35%{transform:translate(8px,-6px)}55%{transform:translate(-6px,3px)}75%{transform:translate(4px,-2px)}}
+#op.hit::after{content:"";position:absolute;inset:0;background:#fff;animation:fl .28s ease-out forwards;pointer-events:none;z-index:4}@keyframes fl{from{opacity:.75}to{opacity:0}}
+#op.boss .fig,#op.boss .jt,#op.boss .box{will-change:transform,opacity;backface-visibility:hidden}
 #wh{position:fixed;z-index:21;width:max(78vw,62vh);aspect-ratio:1;top:50%;left:0;margin-top:calc(max(78vw,62vh)/-2);pointer-events:none;transform:translateX(-110%)}#wh img{position:absolute;inset:0;width:100%;height:100%}
 #wh.run{animation:roll 1.15s linear both}#wh.run2{animation:roll2 .95s linear both}#wh.run .rl,#wh.run2 .rl{animation:turn 1.15s linear both}
 @keyframes roll{from{transform:translateX(-110%)}to{transform:translateX(100vw)}}@keyframes roll2{from{transform:translateX(-50%)}to{transform:translateX(calc(100vw - 50%))}}@keyframes turn{to{transform:rotate(400deg)}}
@@ -222,7 +231,7 @@ nav [aria-current]{color:#1b2022;font-weight:900}nav [aria-current] i{background
 <svg class="stm" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#d93a25" stroke-width="9" stroke-dasharray="11 3.140"/><circle cx="60" cy="60" r="43" fill="none" stroke="#d93a25" stroke-width="3.500"/><text x="60" y="56" text-anchor="middle" font-size="22" font-weight="900" fill="#d93a25">受けて</text><text x="60" y="81" text-anchor="middle" font-size="22" font-weight="900" fill="#d93a25">立つ</text></svg></div>
 <div class="wl"><img class="em" src="img/tire-emboss.webp" alt=""><div class="tx"><h2>ようこそ、<span>オールシーズンタイヤ・<br>マイスター育成体感試乗会へ。</span></h2><p>雪の多い町から、<br>ほとんど降らない町から、<br>全国の仲間が集まりました。</p><p>走る道も、出会うお客様も、<br>みんな違います。<br>だから、答えもひとつではありません。</p><p>乗って、比べて、<br>感じたことを言葉にして、<br>あなたの町のお客様に合う答えを<br><span class="ed">見つけてください。<img class="hk" src="img/hanko.webp" alt=""></span></p></div></div></div>
 <div class="gt"><i><img src="img/hanko.webp" alt=""></i><h2>挑戦状が、<br>届いています。</h2><div><button class="go" data-rcv="1">受け取る（音が出ます）</button><button data-rcv="0">音なしで受け取る</button><small>携帯の音量を上げてから押してね</small></div></div>
-<div class="bos" id="bos"><div class="box" id="box"><p id="say" aria-live="polite"></p><div id="cho"></div></div></div>
+<div class="bos" id="bos"><div class="fig"><img src="img/dot-jukucho.webp" alt="塾長"></div><div class="box" id="box"><p id="say" aria-live="polite"></p><div id="cho"></div></div></div>
 <button class="skip snd" id="sb" data-sb>音 オフ</button><button class="skip" data-skip>スキップ</button><div class="ft"><button class="go" id="opgo" data-opn>挑戦状を開く</button></div></div>
 <div id="wh" aria-hidden="true" hidden></div>
 <div id="pon" role="status" hidden></div>
@@ -375,7 +384,7 @@ const ids=()=>['a0','a1',...(S.rg?[0,1,2].map(i=>S.rg+i):[])];
 const whoF=c=>c.from||RG[c.g].n+'のお客さん',faceC=c=>c.dot?`<img class="mini" src="${c.dot}" alt="">`:face(c.f);
 const face=(f,big)=>`<svg ${big?'':'class="face"'} viewBox="${big?'0 0 120 130':'22 8 76 76'}" aria-hidden="true"><rect x="0" y="0" width="120" height="130" fill="${big?'none':'#dfe5e7'}"/><path d="M12 130c2-34 20-46 48-46s46 12 48 46z" fill="${f[2]}"/><path d="M48 70h24v20c-6 9-18 9-24 0z" fill="${f[1]}"/><circle cx="60" cy="50" r="27" fill="${f[1]}"/><path d="M31 52c-3-26 11-39 30-39s32 14 28 39c-5-5-8-12-9-18-14 3-30 2-40-1-1 7-4 14-9 19z" fill="${f[0]}"/><circle cx="50" cy="53" r="2.8" fill="#1b2022"/><circle cx="70" cy="53" r="2.8" fill="#1b2022"/><path d="M52 63q8 6 16 0" fill="none" stroke="#1b2022" stroke-width="2.600" stroke-linecap="round"/></svg>`;
 // ===== 記録 =====
-const KEY='asm-proto-1',init={m:'w',done:{},at:{},qz:{},rl:{},it:[],nm:'',dy:{d:0,n:0},dq:{d:0,a:0},q:{},k:null,word:'',v:{},rp:{},rg:'',z:{},J:null,op:0,tn:'o',bs:1};
+const KEY='asm-proto-1',init={m:'w',done:{},at:{},qz:{},rl:{},it:[],nm:'',dy:{d:0,n:0},dq:{d:0,a:0},q:{},k:null,word:'',v:{},rp:{},rg:'',z:{},J:null,op:0,tn:'o',bs:1,jc:0};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 S={...init,...(window.claude?.hot?.data||S||{})};
 if(!S.k)S.k={}; // 記録の形が変わる前の点数は使わない
@@ -623,7 +632,7 @@ function draw(top){stop();document.body.classList.toggle('ob',sub=='town'||sub==
  $('#v').innerHTML=sub?(sub=='quiz'?V.quiz():sub=='region'||sub=='town'?V.region():L[sub]?V.lesson(sub):C[sub]?V.role(sub):V.score(sub)):V[view]();
  $('#nav').innerHTML=T.map(([k,n,p])=>`<button data-v="${k}" ${k=="juku"?'class="jk"':""} ${k==(T.some(t=>t[0]==view)?view:from)?'aria-current="page"':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></i>${n}</button>`).join('');
  if(top)scrollTo(0,0);if(sub=='region'||sub=='town')zone(null)}
-const nav=(v,s=null)=>{if(T.some(t=>t[0]==v))from=v;view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.bs&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
+const nav=(v,s=null)=>{if(T.some(t=>t[0]==v))from=v;view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.jc&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
 // はじめて終わった項目に、スタンプをポン
 let pend=null,pt=0;const TON=new Audio('snd/ton.mp3');TON.preload='auto';
 // クイズとロープレは、いま進んでいる試乗会の分として数える
@@ -694,8 +703,26 @@ function opNext(){const c=op.classList;if(c.contains('boss')||c.contains('yes')|
 function wel(){const c=op.classList,g=$('#opgo');if(op.hidden||!c.contains('home')||c.contains('wel'))return;fitw();g.textContent='はじめる';c.add('wel');later(()=>{g.disabled=false;g.focus({preventScroll:true})},900)}
 op.addEventListener('click',()=>wel());
 // 塾長は、はじめて塾に入ったときに登場
-function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;save();fear=0;$('.fig')?.classList.remove('mad');$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
- later(()=>say('',()=>later(()=>say('\n「オールシーズンタイヤを\n　語れるか？」',choose,10),650)),850)};Promise.all([...document.querySelectorAll('#bos img')].map(i=>i.decode?i.decode().catch(()=>0):0)).then(go);setTimeout(go,500)}
+function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;S.jc=1;save();$('#op .shk')?.remove();fear=0;$('.fig')?.classList.remove('mad');$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
+ later(battle,700)};Promise.all([...document.querySelectorAll('#bos img')].map(i=>i.decode?i.decode().catch(()=>0):0)).then(go);setTimeout(go,500)}
+
+// ===== 塾長が あらわれた！（タイヤしゅりけん） =====
+let AC=null;const ac=()=>{if(!snd)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch{return null}return AC};
+const tone=(a,f1,f2,d,type='square',v=.18,t0=0)=>{const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)};
+const noise=(a,d,f1,f2,v=.5,t0=0,q=1.2)=>{const t=a.currentTime+t0,n=a.sampleRate*d|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type='bandpass';fl.Q.value=q;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.35);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl).connect(g).connect(a.destination);s.start(t);s.stop(t+d)};
+function sfx(k){const a=ac();if(!a)return;
+ if(k=='appear'){[392,523,659,784,1047].forEach((f,i)=>tone(a,f,f,.12,'square',.12,i*.07));tone(a,1047,1568,.35,'square',.1,.36)}
+ else if(k=='throw'){tone(a,880,1760,.12,'square',.1);tone(a,660,1320,.12,'square',.08,.05)}
+ else if(k=='whoosh'){noise(a,.42,700,3800,.55,0,1.6);noise(a,.42,1400,5200,.25,.05,3)}
+ else if(k=='hit'){noise(a,.22,2200,600,.9,0,.8);tone(a,160,45,.32,'sine',.7);tone(a,2400,1200,.08,'square',.12)}
+ else if(k=='dodge'){tone(a,1200,300,.18,'triangle',.18);tone(a,600,1800,.22,'square',.08,.12)}}
+function battle(){const f=$('.fig');sfx('appear');f?.classList.add('in');
+ say('塾長が あらわれた！',()=>later(()=>say('塾長の\nタイヤしゅりけん！',()=>{sfx('throw');f?.classList.add('thr');later(()=>f?.classList.remove('thr'),500);shuriken(3,()=>later(()=>{sfx('dodge');say('ぐはっ！\n……なんとか 耐えた！',()=>later(()=>say('「オールシーズンタイヤを\n　語れるか？」',choose),700))},250))}),650))}
+function shuriken(n,done){const fr=$('.fig')?.getBoundingClientRect()||{left:innerWidth*.6,top:innerHeight*.3,width:120,height:240},W=innerWidth,H=innerHeight,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const tg=[[.28,.34],[.66,.24],[.46,.52]];let k=0;
+ for(let i=0;i<n;i++)later(()=>{const im=document.createElement('img');im.src='img/dot-tire.webp';im.className='shk';im.alt='';op.appendChild(im);const x0=fr.left+fr.width*.15,y0=fr.top+fr.height*.42,[tx,ty]=tg[i%3];
+  sfx('whoosh');const an=im.animate([{transform:`translate(${x0}px,${y0}px) translate(-50%,-50%) scale(.6) rotate(0deg)`,opacity:1},{transform:`translate(${W*tx}px,${H*ty}px) translate(-50%,-50%) scale(${red?1:4.2}) rotate(${red?0:-1440}deg)`,opacity:1}],{duration:red?1:520,easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'});
+  an.onfinish=()=>{sfx('hit');op.classList.remove('hit');void op.offsetWidth;op.classList.add('hit');im.animate([{opacity:1},{opacity:0,transform:`translate(${W*tx}px,${H*ty+60}px) translate(-50%,-50%) scale(3.6) rotate(-1500deg)`}],{duration:420,delay:180,fill:'forwards'}).onfinish=()=>im.remove();if(++k==n)done()}},i*480)}
 function answer(y){const f=$('.fig');if(!y){say(FEAR[fear++],choose);f?.classList.toggle('mad',fear==FEAR.length);return} // 最後まで「こわい」を選ぶと、歯をくいしばる
  f?.classList.remove('mad');say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
 tune('o');sndOn(!!S.sn);if(!S.op)opShow();
