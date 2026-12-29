@@ -380,6 +380,15 @@ nav .jk[aria-current] i svg{stroke:var(--bg)!important}
 .jp>div:has(.hn) button[aria-pressed=false]{background:color-mix(in srgb,var(--c) 30%,#1b1f25)!important;box-shadow:0 1.7cqw 0 #0b0d10!important;color:rgba(244,242,238,.6)!important}
 h1,h2,h3,.rp h1,.pg2 h1,.tw h1{font-family:var(--sans)!important}
 
+/* 塾長の登場（真面目バージョン） */
+#op.boss{background:radial-gradient(120% 80% at 70% 35%,#1f2a33,#0b0d10 70%)!important;color:var(--ink)}
+#op.boss::before{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(214,179,106,.06) 0 5deg,#0000 5deg 14deg)!important}
+#op .box{background:rgba(20,23,28,.94)!important;border:1px solid rgba(214,179,106,.55)!important;box-shadow:0 20px 40px rgba(0,0,0,.5)!important;border-radius:18px!important;color:var(--ink)!important;font-family:var(--sans)!important}
+#op .box p{font-weight:600;letter-spacing:.04em}
+#cho button{color:var(--ink)!important;font-family:var(--sans)!important}
+#cho button:first-child::before{border-left-color:var(--gold)!important}
+#op .skip{background:rgba(20,23,28,.8)!important;border:1px solid var(--line);color:var(--sub)!important;font-family:var(--sans)!important}
+
 </style></head><body>
 <div id="app">
 <main id="v"></main></div>
@@ -543,7 +552,7 @@ const ids=()=>['a0','a1',...(S.rg?[0,1,2].map(i=>S.rg+i):[])];
 const whoF=c=>c.from||RG[c.g].n+'のお客さん',faceC=c=>c.dot?`<img class="mini" src="${c.dot}" alt="">`:face(c.f);
 const face=(f,big)=>`<svg ${big?'':'class="face"'} viewBox="${big?'0 0 120 130':'22 8 76 76'}" aria-hidden="true"><rect x="0" y="0" width="120" height="130" fill="${big?'none':'#dfe5e7'}"/><path d="M12 130c2-34 20-46 48-46s46 12 48 46z" fill="${f[2]}"/><path d="M48 70h24v20c-6 9-18 9-24 0z" fill="${f[1]}"/><circle cx="60" cy="50" r="27" fill="${f[1]}"/><path d="M31 52c-3-26 11-39 30-39s32 14 28 39c-5-5-8-12-9-18-14 3-30 2-40-1-1 7-4 14-9 19z" fill="${f[0]}"/><circle cx="50" cy="53" r="2.8" fill="#1b2022"/><circle cx="70" cy="53" r="2.8" fill="#1b2022"/><path d="M52 63q8 6 16 0" fill="none" stroke="#1b2022" stroke-width="2.600" stroke-linecap="round"/></svg>`;
 // ===== 記録 =====
-const KEY='asm-pro-1',init={m:'w',done:{},at:{},qz:{},rl:{},it:[],nm:'',dy:{d:0,n:0},dq:{d:0,a:0},q:{},k:null,word:'',v:{},rp:{},rg:'',z:{},J:null,op:1,tn:'o',bs:1,jc:1};
+const KEY='asm-pro-1',init={m:'w',done:{},at:{},qz:{},rl:{},it:[],nm:'',dy:{d:0,n:0},dq:{d:0,a:0},q:{},k:null,word:'',v:{},rp:{},rg:'',z:{},J:null,op:1,tn:'o',bs:1,jc:0};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 S={...init,...(window.claude?.hot?.data||S||{})};
 if(!S.k)S.k={}; // 記録の形が変わる前の点数は使わない
@@ -831,7 +840,7 @@ document.addEventListener('input',e=>{ if(e.target.id=='nick'){S.nm=e.target.val
 // ===== 音（オリジナル曲。snd/a=届く b_=バトル曲 c_=ハンコと締め。o=オーケストラ r=ロック w=和風。楽器音と和太鼓はFluidR3 GM（MITライセンス）、大太鼓の胴鳴りはVCSL（CC0）） =====
 const AU={};for(const k of['a','b','c']){const x=AU[k]=new Audio();x.preload='auto';x.loop=k=='b'}
 const src=(x,u)=>{if(x.u==u)return;x.u=u;x.src=u;fetch(u).then(r=>r.ok?r.blob():0).then(f=>{if(f&&x.paused&&x.u==u)x.src=URL.createObjectURL(new Blob([f],{type:'audio/mpeg'}))}).catch(()=>{})};
-function tune(k){S.tn=k;src(AU.a,'../snd/a.mp3');src(AU.b,`snd/b_${k}.mp3`);src(AU.c,k=='o'?'../snd/c_taikoI.mp3':`snd/c_${k}.mp3`);document.querySelectorAll('[data-tn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tn==k))}
+function tune(k){S.tn=k;src(AU.a,'../snd/a.mp3');src(AU.b,`../snd/b_${k}.mp3`);src(AU.c,k=='o'?'../snd/c_taikoI.mp3':`../snd/c_${k}.mp3`);document.querySelectorAll('[data-tn]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tn==k))}
 let snd=false;const lab=t=>$('#sb').textContent=t;
 const hush=()=>{for(const k in AU)AU[k].pause()};
 let cur='';function song(k){hush();cur=k;const x=AU[k];if(!snd)return;x.muted=!snd;try{x.currentTime=0}catch{}const p=x.play();if(p)p.then(()=>lab(snd?'音 オン':'音 オフ')).catch(e=>{if(snd&&e.name!='AbortError')lab('音を出せませんでした')})}
@@ -884,7 +893,7 @@ function shuriken(n,done){const fr=$('.fig')?.getBoundingClientRect()||{left:inn
   an.onfinish=()=>{sfx('hit');op.classList.remove('hit');void op.offsetWidth;op.classList.add('hit');im.animate([{opacity:1},{opacity:0,transform:`translate(${W*tx}px,${H*ty+60}px) translate(-50%,-50%) scale(3.6) rotate(-1500deg)`}],{duration:420,delay:180,fill:'forwards'}).onfinish=()=>im.remove();if(++k==n)done()}},i*480)}
 function answer(y){const f=$('.fig');if(!y){say(FEAR[fear++],choose);f?.classList.toggle('mad',fear==FEAR.length);return} // 最後まで「こわい」を選ぶと、歯をくいしばる
  f?.classList.remove('mad');say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
-tune('o');sndOn(!!S.sn);S.op=1;S.bs=1;S.jc=1;
+tune('o');sndOn(!!S.sn);S.op=1;S.bs=1;
 const hash=()=>{const h=location.hash.slice(1);view=V[h]&&!V[h].length?h:'home';if(T.some(t=>t[0]==view))from=view;sub=null;draw(1)};addEventListener('hashchange',hash);hash();
 document.addEventListener('click',e=>{if(e.target.closest('[data-reop]'))location.href='./?op'});
 }
