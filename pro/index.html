@@ -11,7 +11,7 @@
 <link rel="icon" href="../img/icon-192.png">
 <link rel="preload" as="image" href="op.jpg">
 <style>
-:root{--bg:#0b0d10;--ink:#f4f2ee;--sub:rgba(244,242,238,.66);--gold:#d6b36a;--line:rgba(244,242,238,.22);
+:root{--bg:#0b0d10;--ink:#f4f2ee;--sub:rgba(244,242,238,.78);--gold:#d6b36a;--line:rgba(244,242,238,.22);
  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
  --latin:"Helvetica Neue","Avenir Next","Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .on .reel{opacity:1}
 .reel{transition:opacity 1.6s ease,transform 1.4s cubic-bezier(.2,.7,.1,1),filter 1.4s ease}
 .blurred .reel{transform:scale(1.18);filter:blur(10px) brightness(.5) saturate(.7)}
-.blurred .shade{background:linear-gradient(180deg,rgba(11,13,16,.55) 0%,rgba(11,13,16,.35) 30%,rgba(11,13,16,.82) 58%,rgba(11,13,16,.96) 100%)}
+.blurred .shade{background:linear-gradient(180deg,rgba(11,13,16,.6) 0%,rgba(11,13,16,.5) 22%,rgba(11,13,16,.9) 45%,rgba(11,13,16,.97) 100%)}
 .shade{transition:background 1.2s ease}
 .nb{display:inline-block}
 /* 上のバー */
@@ -58,9 +58,9 @@ h1 .r>span{display:block;transform:translateY(105%)}
 .go2 .rise{animation:rise 1s cubic-bezier(.2,.7,.1,1) forwards}
 @keyframes up{to{transform:none}}@keyframes rise{to{opacity:1;transform:none}}
 .dot{color:var(--gold)}
-.lead{margin-top:22px;font-size:15px;line-height:1.9;font-weight:500;letter-spacing:.06em}
+.lead{margin-top:22px;font-size:17px;line-height:1.8;font-weight:600;letter-spacing:.04em}
 .go2 .lead{animation-delay:.5s}
-.name{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.7;color:var(--sub);letter-spacing:.06em}
+.name{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.75;color:var(--sub);letter-spacing:.04em}
 .go2 .name{animation-delay:.7s}
 .cta{margin-top:30px;display:flex;align-items:center;justify-content:space-between}
 .go2 .cta{animation-delay:1s}
@@ -74,9 +74,9 @@ h1 .r>span{display:block;transform:translateY(105%)}
 .welcome .hero{opacity:0;pointer-events:none;transition:opacity .6s ease}
 .wel .k{display:flex;align-items:center;gap:12px;font-family:var(--latin);font-size:10.5px;letter-spacing:.32em;color:var(--gold)}
 .wel .k::before{content:"";width:28px;height:1px;background:var(--gold)}
-.wel .hi{margin-top:22px;font-size:13px;letter-spacing:.14em;color:var(--sub)}
-.wel h2{margin-top:8px;font-size:min(22px,calc((100vw - 56px) / 14.6));line-height:1.6;font-weight:700;letter-spacing:.03em}
-.wel .tx{margin-top:26px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:18px;font-size:13.5px;line-height:2;color:rgba(244,242,238,.8);letter-spacing:.06em}
+.wel .hi{margin-top:22px;font-size:14px;letter-spacing:.14em;color:var(--sub)}
+.wel h2{margin-top:8px;font-size:min(23px,calc((100vw - 56px) / 14.4));line-height:1.55;font-weight:700;letter-spacing:.03em}
+.wel .tx{margin-top:26px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:20px;font-size:15.5px;line-height:1.9;color:rgba(244,242,238,.95);letter-spacing:.03em;font-weight:500}
 .wel .go{margin-top:34px;display:flex;align-items:center;justify-content:space-between;width:100%;height:58px;padding:0 10px 0 26px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;letter-spacing:.1em}
 .wel .go i{width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center}
 .wel .go:active{transform:scale(.985)}
@@ -85,7 +85,7 @@ h1 .r>span{display:block;transform:translateY(105%)}
 .welcome .wel .hi{animation-delay:.1s}.welcome .wel h2{animation-delay:.2s}
 .welcome .wel .tx p:nth-child(1){animation-delay:.55s}.welcome .wel .tx p:nth-child(2){animation-delay:.85s}.welcome .wel .tx p:nth-child(3){animation-delay:1.15s}
 .welcome .wel .go{animation-delay:1.6s}
-@media (max-height:700px){h1{font-size:38px}.mark{width:52px;height:52px;margin-bottom:18px}.lead{margin-top:16px}.cta{margin-top:22px}.wel .tx{gap:12px;font-size:13px;margin-top:20px;padding-top:18px}.wel .go{margin-top:24px}}
+@media (max-height:700px){h1{font-size:38px}.mark{width:52px;height:52px;margin-bottom:18px}.lead{margin-top:16px}.cta{margin-top:22px}.wel .tx{gap:14px;font-size:14.5px;margin-top:20px;padding-top:18px}.wel .go{margin-top:24px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style></head><body>
 <div class="stage" id="s">
