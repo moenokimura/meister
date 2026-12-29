@@ -791,7 +791,9 @@ function draw(top){stop();document.body.classList.toggle('ob',sub=='town'||sub==
  $('#v').innerHTML=sub?(sub=='quiz'?V.quiz():sub=='region'||sub=='town'?V.region():L[sub]?V.lesson(sub):C[sub]?V.role(sub):V.score(sub)):V[view]();
  $('#nav').innerHTML=T.map(([k,n,p])=>`<button data-v="${k}" ${k=="juku"?'class="jk"':""} ${k==(T.some(t=>t[0]==view)?view:from)?'aria-current="page"':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></i>${n}</button>`).join('');
  if(top)scrollTo(0,0);if(sub=='region'||sub=='town')zone(null)}
-const nav=(v,s=null)=>{if(T.some(t=>t[0]==v))from=v;view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.jk&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
+// 塾長の登場：アプリを開くたびに、はじめて塾に入ったとき1回
+const jkSeen=()=>true; // 真面目バージョンは塾長を出さない
+const nav=(v,s=null)=>{if(T.some(t=>t[0]==v))from=v;view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!jkSeen()&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
 // はじめて終わった項目に、スタンプをポン
 let pend=null,pt=0;const TON=new Audio('../snd/ton.mp3');TON.preload='auto';
 // クイズとロープレは、いま進んでいる試乗会の分として数える
@@ -862,7 +864,7 @@ function opNext(){const c=op.classList;if(c.contains('boss')||c.contains('yes')|
 function wel(){const c=op.classList,g=$('#opgo');if(op.hidden||!c.contains('home')||c.contains('wel'))return;fitw();g.textContent='はじめる';c.add('wel');later(()=>{g.disabled=false;g.focus({preventScroll:true})},900)}
 op.addEventListener('click',()=>wel());
 // 塾長は、はじめて塾に入ったときに登場
-function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;S.jk=1;save();$('#op .shk')?.remove();fear=0;$('.fig')?.classList.remove('mad');$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
+function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;S.jk=1;save();try{sessionStorage.setItem('asm-jk','1')}catch{}$('#op .shk')?.remove();fear=0;$('.fig')?.classList.remove('mad');$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
  later(battle,700)};Promise.all([...document.querySelectorAll('#bos img')].map(i=>i.decode?i.decode().catch(()=>0):0)).then(go);setTimeout(go,500)}
 
 // ===== 塾長が あらわれた！（タイヤしゅりけん） =====
@@ -885,7 +887,7 @@ function shuriken(n,done){const fr=$('.fig')?.getBoundingClientRect()||{left:inn
 function answer(y){const f=$('.fig');if(!y){say(FEAR[fear++],choose);f?.classList.toggle('mad',fear==FEAR.length);return} // 最後まで「こわい」を選ぶと、歯をくいしばる
  f?.classList.remove('mad');say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
 tune('o');sndOn(!!S.sn);S.op=1;S.bs=1;S.jk=1; // アプリを開くたびに、挑戦状のオープニングから
-const hash=()=>{const h=location.hash.slice(1);view=V[h]&&!V[h].length?h:'home';if(T.some(t=>t[0]==view))from=view;sub=null;draw(1)};addEventListener('hashchange',hash);hash();
+const hash=()=>{const h=location.hash.slice(1);view=V[h]&&!V[h].length?h:'home';if(T.some(t=>t[0]==view))from=view;sub=null;draw(1);if(view=='juku'&&!jkSeen()&&op.hidden)bossShow()};addEventListener('hashchange',hash);hash();
 document.addEventListener('click',e=>{if(e.target.closest('[data-reop]'))location.href='./?op'});
 }
 </script></body></html>
