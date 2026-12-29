@@ -718,7 +718,7 @@ function sfx(k){const a=ac();if(!a)return;
  else if(k=='hit'){noise(a,.22,2200,600,.9,0,.8);tone(a,160,45,.32,'sine',.7);tone(a,2400,1200,.08,'square',.12)}
  else if(k=='dodge'){tone(a,1200,300,.18,'triangle',.18);tone(a,600,1800,.22,'square',.08,.12)}}
 function battle(){const f=$('.fig');sfx('appear');f?.classList.add('in');
- say('塾長が あらわれた！',()=>later(()=>say('「オールシーズンタイヤを\n　語れるか？」',choose),700))}
+ say('塾長が あらわれた！',()=>later(()=>{sfx('throw');f?.classList.add('thr');later(()=>f?.classList.remove('thr'),500);shuriken(3,()=>later(()=>say('「オールシーズンタイヤを\n　語れるか？」',choose),500))},500))}
 function shuriken(n,done){const fr=$('.fig')?.getBoundingClientRect()||{left:innerWidth*.6,top:innerHeight*.3,width:120,height:240},W=innerWidth,H=innerHeight,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const tg=[[.28,.34],[.66,.24],[.46,.52]];let k=0;
  for(let i=0;i<n;i++)later(()=>{const im=document.createElement('img');im.src='img/tire-shuriken.svg';im.className='shk';im.alt='';op.appendChild(im);const x0=fr.left+fr.width*.15,y0=fr.top+fr.height*.42,[tx,ty]=tg[i%3];
