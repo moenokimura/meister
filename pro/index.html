@@ -71,8 +71,10 @@ h1 .r>span{display:block;transform:translateY(105%)}
 .start:active{transform:scale(.98)}
 .cta small{font-family:var(--latin);font-size:10px;letter-spacing:.28em;color:var(--sub);text-align:right;line-height:1.7}
 /* ようこそ */
-.wel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(env(safe-area-inset-top) + 70px) 28px calc(env(safe-area-inset-bottom) + 30px);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .8s ease}
+.wel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 70px) 28px calc(env(safe-area-inset-bottom) + 30px);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .8s ease}
 .welcome .wel{opacity:1;pointer-events:auto}
+.wel>.k{margin-top:auto}
+.welcome .top{opacity:0;pointer-events:none;transition:opacity .5s ease}
 .welcome .hero{opacity:0;pointer-events:none;transition:opacity .6s ease}
 .wel .k{display:flex;align-items:center;gap:12px;font-family:var(--latin);font-size:10.5px;letter-spacing:.32em;color:var(--gold)}
 .wel .k::before{content:"";width:28px;height:1px;background:var(--gold)}
@@ -87,6 +89,7 @@ h1 .r>span{display:block;transform:translateY(105%)}
 .welcome .wel .hi{animation-delay:.1s}.welcome .wel h2{animation-delay:.2s}
 .welcome .wel .tx p:nth-child(1){animation-delay:.55s}.welcome .wel .tx p:nth-child(2){animation-delay:.85s}.welcome .wel .tx p:nth-child(3){animation-delay:1.15s}
 .welcome .wel .go{animation-delay:1.6s}
+@media (max-height:760px){.wel{padding-top:calc(env(safe-area-inset-top) + 28px)}.wel .hi{margin-top:16px}.wel .tx{margin-top:18px;padding-top:16px;gap:12px;line-height:1.8}.wel .go{margin-top:22px;height:54px}}
 @media (max-height:700px){h1{font-size:38px}.mark{width:52px;height:52px;margin-bottom:18px}.lead{margin-top:16px}.cta{margin-top:22px}.wel .tx{gap:14px;font-size:14.5px;margin-top:20px;padding-top:18px}.wel .go{margin-top:24px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style></head><body>
