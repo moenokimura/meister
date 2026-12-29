@@ -121,6 +121,7 @@ h1 .r>span{display:block;transform:translateY(105%)}
 </div>
 <script>
 (()=>{
+ try{if(localStorage.getItem('asm-pro-seen')&&!/[?&]op/.test(location.search)){location.replace('app.html');return}}catch(e){}
  const s=document.getElementById('s'),v=s.querySelector('video');
  const t=(f,ms)=>setTimeout(f,ms);
  const run=()=>{s.classList.add('on');t(()=>s.classList.add('go1'),500);t(()=>s.classList.add('go2'),1900)};
@@ -128,8 +129,9 @@ h1 .r>span{display:block;transform:translateY(105%)}
  if(v.readyState>=2)run();else{v.addEventListener('loadeddata',run,{once:true});t(()=>{if(!s.classList.contains('on'))run()},1500)}
  const welcome=()=>{s.classList.add('on','go1','go2','welcome','blurred')};
  s.querySelector('[data-start]').onclick=welcome;
- s.querySelector('[data-skip]').onclick=()=>{location.href='../'};
- s.querySelector('[data-home]').onclick=()=>{location.href='../'};
+ const home=()=>{try{localStorage.setItem('asm-pro-seen','1')}catch(e){}location.href='app.html'};
+ s.querySelector('[data-skip]').onclick=home;
+ s.querySelector('[data-home]').onclick=home;
 })();
 </script>
 </body></html>
