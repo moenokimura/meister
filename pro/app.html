@@ -64,7 +64,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 #op.boss{background:radial-gradient(120% 80% at 70% 35%,#3b4a52,#14181a 70%)}#op.boss .trk{display:none}
 #op.boss::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff0d 0 6deg,#0000 6deg 14deg);animation:spd 14s linear infinite;pointer-events:none}@keyframes spd{to{transform:rotate(360deg)}}
 .fig.thr img{animation:thr .45s steps(3,end)}@keyframes thr{30%{transform:translateX(-10px) rotate(-6deg)}60%{transform:translateX(4px)}}
-#op .shk{position:fixed;left:0;top:0;width:34px;height:34px;image-rendering:pixelated;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 0 #0006)}
+#op .shk{position:fixed;left:0;top:0;width:40px;height:40px;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 0 #0006)}
 #op.hit .bos{animation:shk .36s cubic-bezier(.3,.6,.4,1)}@keyframes shk{15%{transform:translate(-9px,5px)}35%{transform:translate(8px,-6px)}55%{transform:translate(-6px,3px)}75%{transform:translate(4px,-2px)}}
 #op.hit::after{content:"";position:absolute;inset:0;background:#fff;animation:fl .28s ease-out forwards;pointer-events:none;z-index:4}@keyframes fl{from{opacity:.75}to{opacity:0}}
 #op.boss .fig,#op.boss .jt,#op.boss .box{will-change:transform,opacity;backface-visibility:hidden}
@@ -543,7 +543,7 @@ const ids=()=>['a0','a1',...(S.rg?[0,1,2].map(i=>S.rg+i):[])];
 const whoF=c=>c.from||RG[c.g].n+'のお客さん',faceC=c=>c.dot?`<img class="mini" src="${c.dot}" alt="">`:face(c.f);
 const face=(f,big)=>`<svg ${big?'':'class="face"'} viewBox="${big?'0 0 120 130':'22 8 76 76'}" aria-hidden="true"><rect x="0" y="0" width="120" height="130" fill="${big?'none':'#dfe5e7'}"/><path d="M12 130c2-34 20-46 48-46s46 12 48 46z" fill="${f[2]}"/><path d="M48 70h24v20c-6 9-18 9-24 0z" fill="${f[1]}"/><circle cx="60" cy="50" r="27" fill="${f[1]}"/><path d="M31 52c-3-26 11-39 30-39s32 14 28 39c-5-5-8-12-9-18-14 3-30 2-40-1-1 7-4 14-9 19z" fill="${f[0]}"/><circle cx="50" cy="53" r="2.8" fill="#1b2022"/><circle cx="70" cy="53" r="2.8" fill="#1b2022"/><path d="M52 63q8 6 16 0" fill="none" stroke="#1b2022" stroke-width="2.600" stroke-linecap="round"/></svg>`;
 // ===== 記録 =====
-const KEY='asm-pro-1',init={m:'w',done:{},at:{},qz:{},rl:{},it:[],nm:'',dy:{d:0,n:0},dq:{d:0,a:0},q:{},k:null,word:'',v:{},rp:{},rg:'',z:{},J:null,op:1,tn:'o',bs:1,jc:1};
+const KEY='asm-pro-1',init={m:'w',done:{},at:{},qz:{},rl:{},it:[],nm:'',dy:{d:0,n:0},dq:{d:0,a:0},q:{},k:null,word:'',v:{},rp:{},rg:'',z:{},J:null,op:1,tn:'o',bs:1,jk:1};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch{}
 S={...init,...(window.claude?.hot?.data||S||{})};
 if(!S.k)S.k={}; // 記録の形が変わる前の点数は使わない
@@ -791,7 +791,7 @@ function draw(top){stop();document.body.classList.toggle('ob',sub=='town'||sub==
  $('#v').innerHTML=sub?(sub=='quiz'?V.quiz():sub=='region'||sub=='town'?V.region():L[sub]?V.lesson(sub):C[sub]?V.role(sub):V.score(sub)):V[view]();
  $('#nav').innerHTML=T.map(([k,n,p])=>`<button data-v="${k}" ${k=="juku"?'class="jk"':""} ${k==(T.some(t=>t[0]==view)?view:from)?'aria-current="page"':''}><i><svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg></i>${n}</button>`).join('');
  if(top)scrollTo(0,0);if(sub=='region'||sub=='town')zone(null)}
-const nav=(v,s=null)=>{if(T.some(t=>t[0]==v))from=v;view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.jc&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
+const nav=(v,s=null)=>{if(T.some(t=>t[0]==v))from=v;view=v;sub=s;draw(1);if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='juku'&&!S.jk&&(!s||s=='quiz')){pend=null;bossShow()}else if(pend){pon(pend);pend=null}};
 // はじめて終わった項目に、スタンプをポン
 let pend=null,pt=0;const TON=new Audio('../snd/ton.mp3');TON.preload='auto';
 // クイズとロープレは、いま進んでいる試乗会の分として数える
@@ -862,7 +862,7 @@ function opNext(){const c=op.classList;if(c.contains('boss')||c.contains('yes')|
 function wel(){const c=op.classList,g=$('#opgo');if(op.hidden||!c.contains('home')||c.contains('wel'))return;fitw();g.textContent='はじめる';c.add('wel');later(()=>{g.disabled=false;g.focus({preventScroll:true})},900)}
 op.addEventListener('click',()=>wel());
 // 塾長は、はじめて塾に入ったときに登場
-function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;S.jc=1;save();$('#op .shk')?.remove();fear=0;$('.fig')?.classList.remove('mad');$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
+function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;S.jk=1;save();$('#op .shk')?.remove();fear=0;$('.fig')?.classList.remove('mad');$('#say').textContent='';$('#cho').innerHTML='';wh.hidden=true;$('#app').inert=true;$('nav').inert=true;song('b');const go=()=>{if(go.d)return;go.d=1;op.className='boss';op.hidden=false;
  later(battle,700)};Promise.all([...document.querySelectorAll('#bos img')].map(i=>i.decode?i.decode().catch(()=>0):0)).then(go);setTimeout(go,500)}
 
 // ===== 塾長が あらわれた！（タイヤしゅりけん） =====
@@ -879,12 +879,12 @@ function battle(){const f=$('.fig');sfx('appear');f?.classList.add('in');
  say('塾長が あらわれた！',()=>later(()=>say('塾長の\nタイヤしゅりけん！',()=>{sfx('throw');f?.classList.add('thr');later(()=>f?.classList.remove('thr'),500);shuriken(3,()=>later(()=>{sfx('dodge');say('ぐはっ！\n……なんとか 耐えた！',()=>later(()=>say('「オールシーズンタイヤを\n　語れるか？」',choose),700))},250))}),650))}
 function shuriken(n,done){const fr=$('.fig')?.getBoundingClientRect()||{left:innerWidth*.6,top:innerHeight*.3,width:120,height:240},W=innerWidth,H=innerHeight,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const tg=[[.28,.34],[.66,.24],[.46,.52]];let k=0;
- for(let i=0;i<n;i++)later(()=>{const im=document.createElement('img');im.src='../img/dot-tire.webp';im.className='shk';im.alt='';op.appendChild(im);const x0=fr.left+fr.width*.15,y0=fr.top+fr.height*.42,[tx,ty]=tg[i%3];
+ for(let i=0;i<n;i++)later(()=>{const im=document.createElement('img');im.src='../img/tire-shuriken.svg';im.className='shk';im.alt='';op.appendChild(im);const x0=fr.left+fr.width*.15,y0=fr.top+fr.height*.42,[tx,ty]=tg[i%3];
   sfx('whoosh');const an=im.animate([{transform:`translate(${x0}px,${y0}px) translate(-50%,-50%) scale(.6) rotate(0deg)`,opacity:1},{transform:`translate(${W*tx}px,${H*ty}px) translate(-50%,-50%) scale(${red?1:4.2}) rotate(${red?0:-1440}deg)`,opacity:1}],{duration:red?1:520,easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'});
   an.onfinish=()=>{sfx('hit');op.classList.remove('hit');void op.offsetWidth;op.classList.add('hit');im.animate([{opacity:1},{opacity:0,transform:`translate(${W*tx}px,${H*ty+60}px) translate(-50%,-50%) scale(3.6) rotate(-1500deg)`}],{duration:420,delay:180,fill:'forwards'}).onfinish=()=>im.remove();if(++k==n)done()}},i*480)}
 function answer(y){const f=$('.fig');if(!y){say(FEAR[fear++],choose);f?.classList.toggle('mad',fear==FEAR.length);return} // 最後まで「こわい」を選ぶと、歯をくいしばる
  f?.classList.remove('mad');say('「その意気や よし！\n　わしの問題、解いてみよ」',()=>later(()=>opEnd(),1100))}
-tune('o');sndOn(!!S.sn);S.op=1;S.bs=1;S.jc=1;
+tune('o');sndOn(!!S.sn);S.op=1;S.bs=1;S.jk=1;
 const hash=()=>{const h=location.hash.slice(1);view=V[h]&&!V[h].length?h:'home';if(T.some(t=>t[0]==view))from=view;sub=null;draw(1)};addEventListener('hashchange',hash);hash();
 document.addEventListener('click',e=>{if(e.target.closest('[data-reop]'))location.href='./?op'});
 }
