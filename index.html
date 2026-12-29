@@ -61,6 +61,25 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 .box p{font-size:clamp(17px,4.900vw,20px);line-height:1.6;white-space:pre-wrap;min-height:4.8em}#cho{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin-top:6px}#cho button{text-align:left;font-weight:700;font-size:min(17px,4.400vw);padding:0 0 0 20px;position:relative;white-space:nowrap}
 #cho button:first-child::before{content:"";position:absolute;left:3px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:11px solid #1b2022;border-right:0;animation:bl 1s steps(2,jump-none) infinite}@keyframes bl{to{opacity:.15}}
 #op.boss{clip-path:none}
+/* 塾長の登場：ドット絵の道場 */
+#op.boss{background:#efe8d8 url(img/dot-dojo.webp) 50% 100%/auto 100% no-repeat!important;image-rendering:pixelated}
+#op.boss::before{display:none}
+#op.boss .jt{position:absolute;left:16px;top:max(64px,8vh);width:auto;font-family:'DotGothic16',sans-serif;font-size:min(34px,9vw);color:#fff;background:#1b2840;padding:6px 16px 8px;letter-spacing:.12em;box-shadow:0 -4px #fff,0 4px #fff,-4px 0 #fff,4px 0 #fff,0 0 0 8px #1b2840;animation:jtp .3s .7s steps(3) both}
+@keyframes jtp{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+#op.boss .fig{aspect-ratio:74/172;height:min(52vh,500px);margin:0 auto -6px;align-self:center;animation:jpx .5s .3s steps(4) both}
+@keyframes jpx{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
+#op.boss .fig img{image-rendering:pixelated;width:100%;height:100%;visibility:visible}
+#op.boss .fig .ang{position:absolute;right:4%;top:2%;width:16%;aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='%231b2840' d='M1 1h3v1h1v2h1V2h1V1h3v3H9v1H7v1h2v1h1v3H7V9H6V7H5v2H4v1H1V7h1V6h2V5H2V4H1z'/%3E%3Cpath fill='%23e8392b' d='M2 2h1v1h1v2h1v1H4v2H3v1H2V7h1V6h1V5H3V4H2zM8 2h1v2H8v1H7v1h1v1h1v1H8V8H7V6H6V5h1V3h1z'/%3E%3C/svg%3E") 0 0/100% 100%;image-rendering:pixelated;opacity:0}
+#op.boss .fig.mad img{visibility:visible;animation:madpx .4s steps(4) both}
+#op.boss .fig.mad .ang{opacity:1;animation:angp .6s steps(2,jump-none) infinite}
+@keyframes madpx{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@keyframes angp{50%{transform:scale(1.25)}}
+#op.boss .box{background:#1b2840;color:#fff;border:0;border-radius:0;box-shadow:0 -4px #fff,0 4px #fff,-4px 0 #fff,4px 0 #fff,0 0 0 8px #1b2840;font-family:'DotGothic16',sans-serif;font-weight:400;-webkit-text-stroke:.3px;margin-bottom:8px}
+#op.boss .box p{font-weight:400}
+#op.boss #cho button{color:#fff;font-weight:400;font-family:'DotGothic16',sans-serif}
+#op.boss #cho button:first-child::before{border-left-color:#fff}
+#op .shk{image-rendering:pixelated;filter:none}
+
 /* 塾長の登場とタイヤしゅりけん */
 #op.boss{background:radial-gradient(120% 80% at 70% 35%,#3b4a52,#14181a 70%)}#op.boss .trk{display:none}
 #op.boss::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff0d 0 6deg,#0000 6deg 14deg);animation:spd 14s linear infinite;pointer-events:none}@keyframes spd{to{transform:rotate(360deg)}}
@@ -230,7 +249,7 @@ nav [aria-current]{color:#1b2022;font-weight:900}nav [aria-current] i{background
 <svg class="stm" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#d93a25" stroke-width="9" stroke-dasharray="11 3.140"/><circle cx="60" cy="60" r="43" fill="none" stroke="#d93a25" stroke-width="3.500"/><text x="60" y="56" text-anchor="middle" font-size="22" font-weight="900" fill="#d93a25">受けて</text><text x="60" y="81" text-anchor="middle" font-size="22" font-weight="900" fill="#d93a25">立つ</text></svg></div>
 <div class="wl"><img class="em" src="img/tire-emboss.webp" alt=""><div class="tx"><h2>ようこそ、<span>オールシーズンタイヤ・<br>マイスター育成体感試乗会へ。</span></h2><p>雪の多い町から、<br>ほとんど降らない町から、<br>全国の仲間が集まりました。</p><p>走る道も、出会うお客様も、<br>みんな違います。<br>だから、答えもひとつではありません。</p><p>乗って、比べて、<br>感じたことを言葉にして、<br>あなたの町のお客様に合う答えを<br><span class="ed">見つけてください。<img class="hk" src="img/hanko.webp" alt=""></span></p></div></div></div>
 <div class="gt"><i><img src="img/hanko.webp" alt=""></i><h2>挑戦状が、<br>届いています。</h2><div><button class="go" data-rcv="1">受け取る（音が出ます）</button><button data-rcv="0">音なしで受け取る</button><small>携帯の音量を上げてから押してね</small></div></div>
-<div class="bos" id="bos"><img class="jt" src="img/jukucho-title.webp" alt=""><div class="fig"><img src="img/jukucho-bust.webp" alt="塾長"><img class="ng" src="img/jukucho-ng.webp" alt="歯をくいしばる塾長"></div><div class="box" id="box"><p id="say" aria-live="polite"></p><div id="cho"></div></div></div>
+<div class="bos" id="bos"><div class="jt"><span>塾長</span></div><div class="fig"><img src="img/dot-jukucho.webp" alt="塾長"><i class="ang" aria-hidden="true"></i></div><div class="box" id="box"><p id="say" aria-live="polite"></p><div id="cho"></div></div></div>
 <button class="skip snd" id="sb" data-sb>音 オフ</button><button class="skip" data-skip>スキップ</button><div class="ft"><button class="go" id="opgo" data-opn>挑戦状を開く</button></div></div>
 <div id="wh" aria-hidden="true" hidden></div>
 <div id="pon" role="status" hidden></div>
@@ -721,7 +740,7 @@ function battle(){const f=$('.fig');sfx('appear');f?.classList.add('in');
  say('塾長が あらわれた！',()=>later(()=>{sfx('throw');f?.classList.add('thr');later(()=>f?.classList.remove('thr'),500);shuriken(3,()=>later(()=>say('「オールシーズンタイヤを\n　語れるか？」',choose),500))},500))}
 function shuriken(n,done){const fr=$('.fig')?.getBoundingClientRect()||{left:innerWidth*.6,top:innerHeight*.3,width:120,height:240},W=innerWidth,H=innerHeight,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const tg=[[.28,.34],[.66,.24],[.46,.52]];let k=0;
- for(let i=0;i<n;i++)later(()=>{const im=document.createElement('img');im.src='img/tire-shuriken.svg';im.className='shk';im.alt='';op.appendChild(im);const x0=fr.left+fr.width*.15,y0=fr.top+fr.height*.42,[tx,ty]=tg[i%3];
+ for(let i=0;i<n;i++)later(()=>{const im=document.createElement('img');im.src='img/dot-tire.webp';im.className='shk';im.alt='';op.appendChild(im);const x0=fr.left+fr.width*.15,y0=fr.top+fr.height*.42,[tx,ty]=tg[i%3];
   sfx('whoosh');const an=im.animate([{transform:`translate(${x0}px,${y0}px) translate(-50%,-50%) scale(.6) rotate(0deg)`,opacity:1},{transform:`translate(${W*tx}px,${H*ty}px) translate(-50%,-50%) scale(${red?1:4.2}) rotate(${red?0:-1440}deg)`,opacity:1}],{duration:red?1:520,easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'});
   an.onfinish=()=>{sfx('hit');op.classList.remove('hit');void op.offsetWidth;op.classList.add('hit');im.animate([{opacity:1},{opacity:0,transform:`translate(${W*tx}px,${H*ty+60}px) translate(-50%,-50%) scale(3.6) rotate(-1500deg)`}],{duration:420,delay:180,fill:'forwards'}).onfinish=()=>im.remove();if(++k==n)done()}},i*480)}
 function answer(y){const f=$('.fig');if(!y){say(FEAR[fear++],choose);f?.classList.toggle('mad',fear==FEAR.length);return} // 最後まで「こわい」を選ぶと、歯をくいしばる
