@@ -158,11 +158,3 @@ nav .jk[aria-current] i svg{stroke:var(--bg)!important}
 .jp>div:has(.hn) button[aria-pressed=false]{background:color-mix(in srgb,var(--c) 30%,#1b1f25)!important;box-shadow:0 1.7cqw 0 #0b0d10!important;color:rgba(244,242,238,.6)!important}
 h1,h2,h3,.rp h1,.pg2 h1,.tw h1{font-family:var(--sans)!important}
 
-/* 塾長の登場（真面目バージョン） */
-#op.boss{background:radial-gradient(120% 80% at 70% 35%,#1f2a33,#0b0d10 70%)!important;color:var(--ink)}
-#op.boss::before{background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(214,179,106,.06) 0 5deg,#0000 5deg 14deg)!important}
-#op .box{background:rgba(20,23,28,.94)!important;border:1px solid rgba(214,179,106,.55)!important;box-shadow:0 20px 40px rgba(0,0,0,.5)!important;border-radius:18px!important;color:var(--ink)!important;font-family:var(--sans)!important}
-#op .box p{font-weight:600;letter-spacing:.04em}
-#cho button{color:var(--ink)!important;font-family:var(--sans)!important}
-#cho button:first-child::before{border-left-color:var(--gold)!important}
-#op .skip{background:rgba(20,23,28,.8)!important;border:1px solid var(--line);color:var(--sub)!important;font-family:var(--sans)!important}

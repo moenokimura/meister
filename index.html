@@ -64,9 +64,8 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 /* 塾長の登場とタイヤしゅりけん */
 #op.boss{background:radial-gradient(120% 80% at 70% 35%,#3b4a52,#14181a 70%)}#op.boss .trk{display:none}
 #op.boss::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff0d 0 6deg,#0000 6deg 14deg);animation:spd 14s linear infinite;pointer-events:none}@keyframes spd{to{transform:rotate(360deg)}}
-.fig{aspect-ratio:84/172;height:min(46vh,430px)}.fig img{image-rendering:pixelated;width:100%;height:100%}
 .fig.thr img{animation:thr .45s steps(3,end)}@keyframes thr{30%{transform:translateX(-10px) rotate(-6deg)}60%{transform:translateX(4px)}}
-#op .shk{position:fixed;left:0;top:0;width:34px;height:34px;image-rendering:pixelated;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 0 #0006)}
+#op .shk{position:fixed;left:0;top:0;width:40px;height:40px;z-index:5;pointer-events:none;filter:drop-shadow(0 3px 0 #0006)}
 #op.hit .bos{animation:shk .36s cubic-bezier(.3,.6,.4,1)}@keyframes shk{15%{transform:translate(-9px,5px)}35%{transform:translate(8px,-6px)}55%{transform:translate(-6px,3px)}75%{transform:translate(4px,-2px)}}
 #op.hit::after{content:"";position:absolute;inset:0;background:#fff;animation:fl .28s ease-out forwards;pointer-events:none;z-index:4}@keyframes fl{from{opacity:.75}to{opacity:0}}
 #op.boss .fig,#op.boss .jt,#op.boss .box{will-change:transform,opacity;backface-visibility:hidden}
@@ -231,7 +230,7 @@ nav [aria-current]{color:#1b2022;font-weight:900}nav [aria-current] i{background
 <svg class="stm" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#d93a25" stroke-width="9" stroke-dasharray="11 3.140"/><circle cx="60" cy="60" r="43" fill="none" stroke="#d93a25" stroke-width="3.500"/><text x="60" y="56" text-anchor="middle" font-size="22" font-weight="900" fill="#d93a25">受けて</text><text x="60" y="81" text-anchor="middle" font-size="22" font-weight="900" fill="#d93a25">立つ</text></svg></div>
 <div class="wl"><img class="em" src="img/tire-emboss.webp" alt=""><div class="tx"><h2>ようこそ、<span>オールシーズンタイヤ・<br>マイスター育成体感試乗会へ。</span></h2><p>雪の多い町から、<br>ほとんど降らない町から、<br>全国の仲間が集まりました。</p><p>走る道も、出会うお客様も、<br>みんな違います。<br>だから、答えもひとつではありません。</p><p>乗って、比べて、<br>感じたことを言葉にして、<br>あなたの町のお客様に合う答えを<br><span class="ed">見つけてください。<img class="hk" src="img/hanko.webp" alt=""></span></p></div></div></div>
 <div class="gt"><i><img src="img/hanko.webp" alt=""></i><h2>挑戦状が、<br>届いています。</h2><div><button class="go" data-rcv="1">受け取る（音が出ます）</button><button data-rcv="0">音なしで受け取る</button><small>携帯の音量を上げてから押してね</small></div></div>
-<div class="bos" id="bos"><div class="fig"><img src="img/dot-jukucho.webp" alt="塾長"></div><div class="box" id="box"><p id="say" aria-live="polite"></p><div id="cho"></div></div></div>
+<div class="bos" id="bos"><img class="jt" src="img/jukucho-title.webp" alt=""><div class="fig"><img src="img/jukucho-bust.webp" alt="塾長"><img class="ng" src="img/jukucho-ng.webp" alt="歯をくいしばる塾長"></div><div class="box" id="box"><p id="say" aria-live="polite"></p><div id="cho"></div></div></div>
 <button class="skip snd" id="sb" data-sb>音 オフ</button><button class="skip" data-skip>スキップ</button><div class="ft"><button class="go" id="opgo" data-opn>挑戦状を開く</button></div></div>
 <div id="wh" aria-hidden="true" hidden></div>
 <div id="pon" role="status" hidden></div>
@@ -720,7 +719,7 @@ function battle(){const f=$('.fig');sfx('appear');f?.classList.add('in');
  say('塾長が あらわれた！',()=>later(()=>say('塾長の\nタイヤしゅりけん！',()=>{sfx('throw');f?.classList.add('thr');later(()=>f?.classList.remove('thr'),500);shuriken(3,()=>later(()=>{sfx('dodge');say('ぐはっ！\n……なんとか 耐えた！',()=>later(()=>say('「オールシーズンタイヤを\n　語れるか？」',choose),700))},250))}),650))}
 function shuriken(n,done){const fr=$('.fig')?.getBoundingClientRect()||{left:innerWidth*.6,top:innerHeight*.3,width:120,height:240},W=innerWidth,H=innerHeight,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const tg=[[.28,.34],[.66,.24],[.46,.52]];let k=0;
- for(let i=0;i<n;i++)later(()=>{const im=document.createElement('img');im.src='img/dot-tire.webp';im.className='shk';im.alt='';op.appendChild(im);const x0=fr.left+fr.width*.15,y0=fr.top+fr.height*.42,[tx,ty]=tg[i%3];
+ for(let i=0;i<n;i++)later(()=>{const im=document.createElement('img');im.src='img/tire-shuriken.svg';im.className='shk';im.alt='';op.appendChild(im);const x0=fr.left+fr.width*.15,y0=fr.top+fr.height*.42,[tx,ty]=tg[i%3];
   sfx('whoosh');const an=im.animate([{transform:`translate(${x0}px,${y0}px) translate(-50%,-50%) scale(.6) rotate(0deg)`,opacity:1},{transform:`translate(${W*tx}px,${H*ty}px) translate(-50%,-50%) scale(${red?1:4.2}) rotate(${red?0:-1440}deg)`,opacity:1}],{duration:red?1:520,easing:'cubic-bezier(.4,0,.9,.6)',fill:'forwards'});
   an.onfinish=()=>{sfx('hit');op.classList.remove('hit');void op.offsetWidth;op.classList.add('hit');im.animate([{opacity:1},{opacity:0,transform:`translate(${W*tx}px,${H*ty+60}px) translate(-50%,-50%) scale(3.6) rotate(-1500deg)`}],{duration:420,delay:180,fill:'forwards'}).onfinish=()=>im.remove();if(++k==n)done()}},i*480)}
 function answer(y){const f=$('.fig');if(!y){say(FEAR[fear++],choose);f?.classList.toggle('mad',fear==FEAR.length);return} // 最後まで「こわい」を選ぶと、歯をくいしばる
