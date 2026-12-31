@@ -66,7 +66,7 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 #op.boss::before{display:none}
 #op.boss .jt{position:absolute;left:16px;top:max(64px,8vh);width:auto;font-family:'DotGothic16',sans-serif;font-size:min(34px,9vw);color:#fff;background:#1b2840;padding:6px 16px 8px;letter-spacing:.12em;box-shadow:0 -4px #fff,0 4px #fff,-4px 0 #fff,4px 0 #fff,0 0 0 8px #1b2840;animation:jtp .3s .7s steps(3) both}
 @keyframes jtp{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-#op.boss .fig{aspect-ratio:74/172;height:min(52vh,500px);margin:0 auto -6px;align-self:center;animation:jpx .5s .3s steps(4) both}
+#op.boss .fig{aspect-ratio:55/128;height:min(52vh,500px);margin:0 auto -6px;align-self:center;animation:jpx .5s .3s steps(4) both}
 @keyframes jpx{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
 #op.boss .fig img{image-rendering:pixelated;width:100%;height:100%;visibility:visible}
 #op.boss .fig .ang{position:absolute;right:4%;top:2%;width:16%;aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='%231b2840' d='M1 1h3v1h1v2h1V2h1V1h3v3H9v1H7v1h2v1h1v3H7V9H6V7H5v2H4v1H1V7h1V6h2V5H2V4H1z'/%3E%3Cpath fill='%23e8392b' d='M2 2h1v1h1v2h1v1H4v2H3v1H2V7h1V6h1V5H3V4H2zM8 2h1v2H8v1H7v1h1v1h1v1H8V8H7V6H6V5h1V3h1z'/%3E%3C/svg%3E") 0 0/100% 100%;image-rendering:pixelated;opacity:0}
@@ -84,13 +84,31 @@ textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--s
 #op.boss .mon{display:block;position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 #op.boss .mon i{position:absolute;top:0;bottom:0;width:50.5%;background:url(img/dot-gate.png) 0 0/100% 100%;image-rendering:pixelated}
 #op.boss .mon .gl{left:0}#op.boss .mon .gr{right:0;transform:scaleX(-1)}
-#op.boss .mon b{position:absolute;left:50%;top:22%;transform:translateX(-50%);font-family:'DotGothic16',sans-serif;font-weight:400;font-size:min(26px,7vw);letter-spacing:.14em;white-space:nowrap;color:#fff;background:#1b2840;padding:6px 16px 8px;box-shadow:0 -4px #d6a24a,0 4px #d6a24a,-4px 0 #d6a24a,4px 0 #d6a24a,0 0 0 8px #1b2840}
+#op.boss .mon b{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:min(369px,92vw);aspect-ratio:123/34;height:auto;font-size:0;color:transparent;background:url(img/dot-plaque.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
 #op.boss.open .mon .gl{animation:gtl 1.25s steps(10) forwards}#op.boss.open .mon .gr{animation:gtr 1.25s steps(10) forwards}
 #op.boss.open .mon b{animation:gtb .3s steps(3) forwards}
 @keyframes gtl{to{transform:translateX(-101%)}}@keyframes gtr{to{transform:translateX(101%) scaleX(-1)}}@keyframes gtb{to{opacity:0}}
 #op.boss:not(.ap) .fig,#op.boss:not(.ap) .jt,#op.boss:not(.ap) .box{opacity:0;animation:none}
 #op.boss.ap .fig{visibility:visible}
-#op.boss .fig{height:min(40vh,380px)!important}
+#op.boss .jt{background:none;box-shadow:none;padding:0;left:2vw;top:max(62px,8vh);width:min(37vw,21vh);height:auto;animation:jtt .5s .55s cubic-bezier(.2,1.3,.5,1) both}
+#op.boss .fig{aspect-ratio:55/82;height:min(46vh,440px)!important;align-self:flex-end;margin:0 2vw -8px 0;position:relative;animation:jpx .5s .3s steps(4) both}
+#op.boss .fig img{image-rendering:pixelated;width:100%;height:100%;display:block}
+/* せりふ枠もゲームっぽく：ドット文字、たて並びのコマンド、点滅する▶ */
+@font-face{font-family:'DotGame';src:url(fonts/dotgothic16-sub.woff) format('woff');font-display:block}
+#op.boss .box{font-family:'DotGame','DotGothic16',monospace;-webkit-text-stroke:0;-webkit-font-smoothing:none;padding:18px 22px 14px}
+#op.boss .box p{font-family:inherit;font-size:min(21px,5.3vw);line-height:1.65;letter-spacing:.06em;min-height:3.4em}
+#op.boss #cho{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;margin-top:10px}
+#op.boss #cho button{font-family:'DotGame','DotGothic16',monospace;font-size:min(20px,5.1vw);letter-spacing:.06em;padding:2px 0 2px 30px}
+#op.boss #cho button::before{content:"";position:absolute;left:4px;top:50%;width:14px;height:14px;margin-top:-7px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h2v1h1v1h1v1h1v1H4v1H3v1H2v1H0z'/%3E%3C/svg%3E") 0 0/100% 100%;image-rendering:pixelated;visibility:hidden;animation:bl 1s steps(2,jump-none) infinite}
+#op.boss #cho:not(:hover):not(:focus-within) button:first-child::before,#op.boss #cho button:hover::before,#op.boss #cho button:focus-visible::before{visibility:visible}
+/* せりふ枠をドット絵に：角が欠けたドットの枠、文字もドットがそろう大きさに */
+#op.boss .box{background:none;box-shadow:none;border:12px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%231b2840' d='M1 0h7v1h1v7H8v1H1V8H0V1h1z'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M2 1h5v1h1v5H7v1H2V7H1V2h1zM2 2v5h5V2z'/%3E%3C/svg%3E") 3 fill/12px stretch;image-rendering:pixelated;border-radius:0;padding:8px 12px 4px}
+#op.boss .box p{font-size:var(--dfs,20px);line-height:calc(var(--dfs,20px)*1.6)}
+#op.boss #cho button{font-size:var(--dfs,20px)}
+#op.boss #cho button::before{width:calc(var(--dfs,20px)*.75);height:calc(var(--dfs,20px)*.75);margin-top:calc(var(--dfs,20px)*-.375)}
+
+
+#op.boss .fig img.jt{position:absolute;left:-48%;top:-44%;width:auto;height:auto;image-rendering:pixelated;z-index:2}
 #op .shk{width:51px;height:51px}
 
 
@@ -263,7 +281,7 @@ nav [aria-current]{color:#1b2022;font-weight:900}nav [aria-current] i{background
 <svg class="stm" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="#d93a25" stroke-width="9" stroke-dasharray="11 3.140"/><circle cx="60" cy="60" r="43" fill="none" stroke="#d93a25" stroke-width="3.500"/><text x="60" y="56" text-anchor="middle" font-size="22" font-weight="900" fill="#d93a25">受けて</text><text x="60" y="81" text-anchor="middle" font-size="22" font-weight="900" fill="#d93a25">立つ</text></svg></div>
 <div class="wl"><img class="em" src="img/tire-emboss.webp" alt=""><div class="tx"><h2>ようこそ、<span>オールシーズンタイヤ・<br>マイスター育成体感試乗会へ。</span></h2><p>雪の多い町から、<br>ほとんど降らない町から、<br>全国の仲間が集まりました。</p><p>走る道も、出会うお客様も、<br>みんな違います。<br>だから、答えもひとつではありません。</p><p>乗って、比べて、<br>感じたことを言葉にして、<br>あなたの町のお客様に合う答えを<br><span class="ed">見つけてください。<img class="hk" src="img/hanko.webp" alt=""></span></p></div></div></div>
 <div class="gt"><i><img src="img/hanko.webp" alt=""></i><h2>挑戦状が、<br>届いています。</h2><div><button class="go" data-rcv="1">受け取る（音が出ます）</button><button data-rcv="0">音なしで受け取る</button><small>携帯の音量を上げてから押してね</small></div></div>
-<div class="mon" aria-hidden="true"><i class="gl"></i><i class="gr"></i><b>マイスター塾</b></div><div class="bos" id="bos"><div class="jt"><span>塾長</span></div><div class="fig"><img src="img/dot-jukucho.webp" alt="塾長"><i class="ang" aria-hidden="true"></i></div><div class="box" id="box"><p id="say" aria-live="polite"></p><div id="cho"></div></div></div>
+<div class="mon" aria-hidden="true"><i class="gl"></i><i class="gr"></i><b>マイスター塾</b></div><div class="bos" id="bos"><div class="fig"><img class="jt" src="img/dot-jukucho-title.png" alt=""><img src="img/dot-jukucho-bust.webp" alt="塾長"><i class="ang" aria-hidden="true"></i></div><div class="box" id="box"><p id="say" aria-live="polite"></p><div id="cho"></div></div></div>
 <button class="skip snd" id="sb" data-sb>音 オフ</button><button class="skip" data-skip>スキップ</button><div class="ft"><button class="go" id="opgo" data-opn>挑戦状を開く</button></div></div>
 <div id="wh" aria-hidden="true" hidden></div>
 <div id="pon" role="status" hidden></div>
@@ -744,11 +762,20 @@ function bossShow(){ot.forEach(clearTimeout);ot=[];S.bs=1;S.jk=1;save();try{sess
 let AC=null;const ac=()=>{if(!snd)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch{return null}return AC};
 const tone=(a,f1,f2,d,type='square',v=.18,t0=0)=>{const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)};
 const noise=(a,d,f1,f2,v=.5,t0=0,q=1.2)=>{const t=a.currentTime+t0,n=a.sampleRate*d|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=Math.random()*2-1;const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();s.buffer=b;fl.type='bandpass';fl.Q.value=q;fl.frequency.setValueAtTime(f1,t);fl.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.35);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl).connect(g).connect(a.destination);s.start(t);s.stop(t+d)};
-function creak(a){const t=a.currentTime,o=a.createOscillator(),l=a.createOscillator(),lg=a.createGain(),f=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(260,t);o.frequency.linearRampToValueAtTime(150,t+.7);o.frequency.linearRampToValueAtTime(210,t+1.25);l.frequency.value=23;lg.gain.value=38;l.connect(lg).connect(o.frequency);f.type='bandpass';f.frequency.value=1100;f.Q.value=6;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.5,t+.12);g.gain.setValueAtTime(.5,t+1.05);g.gain.exponentialRampToValueAtTime(.001,t+1.35);o.connect(f).connect(g).connect(a.destination);o.start(t);l.start(t);o.stop(t+1.4);l.stop(t+1.4);tone(a,90,40,.35,'sine',.6,1.3);noise(a,.25,300,120,.5,1.3,1)}
-function chan(a){const b=.1875,N={C4:262,E4:330,G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,G5:784,C6:1047},
- mel=[['C5',2],['G4',1],['C5',1],['E5',2],['C5',1],['E5',1],['G5',2],['E5',1],['G5',1],['C6',3],['-',1],['G5',1],['C6',3]];let t0=0;
- mel.forEach(([n,l])=>{if(n!='-')tone(a,N[n],N[n],b*l*.9,'square',.11,t0);t0+=b*l});
- for(let i=0;i<16;i++){tone(a,i%4<2?131:196,i%4<2?131:196,b*.9,'triangle',.22,i*b);noise(a,.05,8000,6000,.12,i*b+b/2,.7)}}
+// 重い木の門がギギギ…と開いて、ドーンと止まる音
+function creak(a){const t0=a.currentTime,body=a.createBiquadFilter(),b2=a.createBiquadFilter(),mg=a.createGain();body.type='bandpass';body.frequency.value=420;body.Q.value=7;b2.type='bandpass';b2.frequency.value=980;b2.Q.value=9;mg.gain.value=1.1;body.connect(mg);b2.connect(mg);mg.connect(a.destination);
+ let t=0;while(t<1.15){const p=t/1.15,iv=.022+.026*Math.sin(p*9)**2+Math.random()*.012,f=95+70*Math.sin(p*3.1)+Math.random()*14,o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=f;const s=t0+t,v=.16*(p<.08?p/.08:1)*(p>.9?(1-p)/.1:1);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(Math.max(.002,v),s+.004);g.gain.exponentialRampToValueAtTime(.0001,s+iv*.9);o.connect(g);g.connect(body);g.connect(b2);o.start(s);o.stop(s+iv);t+=iv}
+ noise(a,1.2,160,110,.35,0,.7);tone(a,62,34,.6,'sine',.9,1.18);noise(a,.35,240,90,.7,1.18,.8);noise(a,.12,1800,900,.15,1.2,2)}
+// 三味線と太鼓のお祭りっぽい曲（タイヤしゅりけんの場面）
+function pluck(a,f,t0,d=.32,v=.2){const t=a.currentTime+t0,o=a.createOscillator(),o2=a.createOscillator(),hp=a.createBiquadFilter(),pk=a.createBiquadFilter(),g=a.createGain(),g2=a.createGain();o.type='sawtooth';o2.type='square';o.frequency.setValueAtTime(f*1.03,t);o.frequency.exponentialRampToValueAtTime(f,t+.03);o2.frequency.setValueAtTime(f*2,t);hp.type='highpass';hp.frequency.value=260;pk.type='peaking';pk.frequency.value=2600;pk.Q.value=2.5;pk.gain.value=10;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);g2.gain.setValueAtTime(v*.25,t);g2.gain.exponentialRampToValueAtTime(.001,t+d*.5);o.connect(hp);o2.connect(g2).connect(hp);hp.connect(pk).connect(g).connect(a.destination);o.start(t);o2.start(t);o.stop(t+d+.02);o2.stop(t+d+.02);noise(a,.03,3200,2400,.18,t0,3)}
+function taiko(a,t0,v=.8){tone(a,120,52,.32,'sine',v,t0);noise(a,.08,260,120,.5,t0,1)}
+function kat(a,t0){noise(a,.04,3800,3000,.35,t0,4);tone(a,900,700,.04,'square',.05,t0)}
+function chan(a){const b=.17,N={G3:196,A3:220,D4:294,E4:330,G4:392,A4:440,B4:494,D5:587,E5:659,G5:784},
+ mel=[['D5',1],['D5',1],['B4',1],['A4',1],['B4',1],['D5',1],['E5',2],['D5',1],['B4',1],['A4',1],['G4',1],['A4',1],['B4',1],['D5',2],
+      ['E5',1],['G5',1],['E5',1],['D5',1],['B4',1],['D5',1],['E5',1],['D5',1],['B4',1],['A4',1],['G4',1],['A4',1],['D5',4]];
+ let t=0;mel.forEach(([n,l])=>{pluck(a,N[n],t,.18+l*.1,.2);t+=b*l});
+ for(let i=0;i<32;i++){const x=i*b;if(i%4==0)taiko(a,x);else if(i%4==2)taiko(a,x,.45);if(i%2==1)kat(a,x);if(i%2==0)pluck(a,i%8<4?N.D4/2:N.G3/2,x,.22,.1)}
+ taiko(a,32*b,.9);kat(a,32*b+b*.5)}
 function sfx(k){const a=ac();if(!a)return;
  if(k=='appear'){[392,523,659,784,1047].forEach((f,i)=>tone(a,f,f,.12,'square',.12,i*.07));tone(a,1047,1568,.35,'square',.1,.36)}
  else if(k=='throw'){tone(a,880,1760,.12,'square',.1);tone(a,660,1320,.12,'square',.08,.05)}
@@ -757,7 +784,8 @@ function sfx(k){const a=ac();if(!a)return;
  else if(k=='creak'){creak(a)}
  else if(k=='chan'){chan(a)}
  else if(k=='dodge'){tone(a,1200,300,.18,'triangle',.18);tone(a,600,1800,.22,'square',.08,.12)}}
-function battle(){const f=$('.fig');op.classList.remove('ap','open');
+function battle(){{const r=devicePixelRatio||1;op.style.setProperty('--dfs',Math.max(1,Math.round(Math.min(20,innerWidth*.052)*r/16))*16/r+'px')}const f=$('.fig');if(f){const r=devicePixelRatio||1,k=Math.max(1,Math.round(Math.min(innerHeight*.46,440)*r/82));f.style.setProperty('height',k*82/r+'px','important');const t=f.querySelector('.jt');if(t)t.style.width=Math.max(1,Math.round(k*.62))*64/r+'px'}
+ op.classList.remove('ap','open');
  later(()=>{op.classList.add('open');sfx('creak')},250);
  later(()=>{sfx('chan');shuriken(3,()=>later(()=>{op.classList.add('ap');sfx('appear');if(snd){try{AU.b.currentTime=0}catch{}AU.b.play()?.catch(()=>{})}
   say('塾長が あらわれた！',()=>later(()=>say('「オールシーズンタイヤを\n　語れるか？」',choose),700))},250))},1700)}
